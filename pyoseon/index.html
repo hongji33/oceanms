@@ -833,10 +833,10 @@ video{display:block;background:#000}
 #nt b{color:#A6F0E5;margin-right:12px}
 #hint{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:rgba(255,255,255,.95);color:#0F1B2D;border-radius:999px;padding:12px 24px;font:600 15px 'Pretendard Variable',sans-serif;z-index:70;transition:opacity .6s}
 </style>
-<div id="tools"><button type="button" id="bOv">전체 보기 (G)</button><button type="button" id="bNt">발표 메모 (N)</button><button type="button" id="bFs">전체 화면 (F)</button></div>
+<div id="tools"><button type="button" id="bNt">발표 메모 (N)</button><button type="button" id="bFs">전체 화면 (F)</button></div>
 <div id="ov"><h2>슬라이드를 눌러 바로 이동</h2><div class="gr" id="ovg"></div></div>
 <div id="nt"></div>
-<div id="hint">← → 키나 화면 클릭으로 넘겨요 · G 전체 보기 · N 발표 메모 · F 전체 화면</div>
+<div id="hint">← → 키나 화면 클릭으로 넘겨요 · N 발표 메모 · F 전체 화면</div>
 
 <script>
 {
@@ -873,7 +873,7 @@ S.forEach((s,k)=>{const b=document.createElement('button');b.type='button';const
 const tOv=()=>{ov.classList.toggle('show');document.querySelectorAll('#ovg button').forEach((b,k)=>b.classList.toggle('cur',k===cur))};
 const tNt=()=>document.getElementById('nt').classList.toggle('show');
 const tFs=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
-document.getElementById('bOv').onclick=e=>{e.stopPropagation();tOv()};
+
 document.getElementById('bNt').onclick=e=>{e.stopPropagation();tNt()};
 document.getElementById('bFs').onclick=e=>{e.stopPropagation();tFs()};
 addEventListener('keydown',e=>{const k=e.key;
