@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>오션중학교 발표 · 슬라이드 + 실시간 통역</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --bg1:#0b1530; --bg2:#13244d; --card:rgba(255,255,255,.07); --line:rgba(255,255,255,.12);
+  --text:#f3f6ff; --muted:#9fb0d6; --gold:#ffc861; --red:#ff5a6a; --blue:#4f8cff; --green:#38d39f;
+  --fs:1; --pw:30;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;color:var(--text);
+  background:linear-gradient(160deg,var(--bg1),var(--bg2) 60%,#1d1640);
+  font-family:Pretendard,-apple-system,"PingFang SC","Microsoft YaHei","Malgun Gothic","Noto Sans SC",sans-serif}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+.wrap{display:flex;height:100%}
+/* ===== 슬라이드 ===== */
+.stage{flex:1;min-width:0;display:flex;flex-direction:column;padding:14px 10px 10px 14px;gap:10px}
+.view{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.slide{position:relative;aspect-ratio:16/9;width:100%;max-height:100%;border-radius:14px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.45);background:#000}
+.slide img.bg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.slide img.bg.fade{animation:fade .35s ease}
+@keyframes fade{from{opacity:.2}to{opacity:1}}
+.vz{position:absolute;cursor:pointer}
+.vz .play{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),#ff9d5c);color:#2a1600;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:900;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.vz.small .play{width:50px;height:50px;margin:-25px 0 0 -25px;font-size:22px}
+.vz video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;display:none}
+.vz.on video{display:block}.vz.on .play{display:none}
+.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{padding:9px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:15px;color:var(--text)}
+.pill:active{transform:scale(.97)}
+.pg{font-weight:800;color:var(--gold);min-width:72px;text-align:center;font-variant-numeric:tabular-nums}
+.hint{margin-left:auto;color:var(--muted);font-size:13px}
+/* ===== 통역 패널 ===== */
+.panel{width:calc(var(--pw)*1vw);flex-shrink:0;display:flex;flex-direction:column;padding:16px 18px 14px;gap:12px;
+  border-left:1px solid var(--line);background:rgba(5,10,30,.25);transition:width .25s;position:relative}
+body.nosub .panel{width:0;padding:0;border:0;overflow:hidden}
+.ph{display:flex;align-items:center;gap:10px}
+.ph .logo{font-size:28px}
+.ph h1{font-size:19px;margin:0;letter-spacing:-.4px;line-height:1.2}
+.ph h1 small{display:block;font-size:12px;color:var(--muted);font-weight:500}
+/* 화면에 보이지 않는 설정 영역: 오른쪽 위 모서리에 마우스를 올리면 나타남 (키보드 S) */
+.hidden-tools{position:absolute;top:8px;right:10px;display:flex;gap:6px;opacity:0;transition:opacity .2s}
+.hidden-tools:hover{opacity:1}
+.chip{font-size:12px;font-weight:800;padding:5px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap;align-self:center}
+.chip.ai{color:#0b1530;background:var(--green);border-color:var(--green)}
+.icon{width:34px;height:34px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:16px}
+/* 자막: 카드 없이 흘러가는 동시통역 자막 */
+#feed{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:18px;padding:4px 4px 8px 0;scroll-behavior:smooth;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 60px);mask-image:linear-gradient(to bottom,transparent 0,#000 60px)}
+#feed::-webkit-scrollbar{width:0}
+#feed .spacer{flex:1}
+.empty{margin:auto 0;text-align:center;color:var(--muted);line-height:1.7;font-size:calc(16px*var(--fs))}
+.empty b{display:block;color:var(--gold);font-size:calc(20px*var(--fs));margin-bottom:6px}
+.ln{padding-left:14px;border-left:4px solid rgba(255,200,97,.35);opacity:.42;transition:opacity .4s,border-color .4s}
+.ln.zk{border-left-color:rgba(79,140,255,.4)}
+.ln.prev{opacity:.62}
+.ln.cur{opacity:1;border-left-color:var(--gold)}
+.ln.cur.zk{border-left-color:var(--blue)}
+.ln .tr{font-size:calc(27px*var(--fs));font-weight:800;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere;color:#fff;min-height:1em}
+.ln.cur .tr{font-size:calc(33px*var(--fs))}
+.ln .tr.pv{color:#d6defa;font-weight:700}
+.ln .tr:empty{display:none}
+.ln .src{font-size:calc(15px*var(--fs));color:var(--muted);margin-top:5px;line-height:1.45}
+.ln .src:empty{display:none}
+.ln.hide{display:none}
+.mics{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mic{padding:13px 8px;border-radius:16px;font-weight:800;font-size:16px;line-height:1.25;position:relative}
+.mic small{display:block;font-size:12px;font-weight:600;opacity:.75}
+#m-kz{background:linear-gradient(135deg,var(--gold),#ff9d5c);color:#2a1600}
+#m-zk{background:linear-gradient(135deg,#7fb0ff,var(--blue));color:#08122b}
+.mic.rec{background:linear-gradient(135deg,#ff7a85,var(--red))!important;color:#fff!important}
+.mic.rec::after{content:'';position:absolute;top:10px;right:12px;width:9px;height:9px;border-radius:50%;background:#fff;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.tools{display:flex;gap:8px}
+.tools .pill{flex:1;text-align:center;padding:7px 6px;font-size:13px}
+.warn{display:none;padding:10px 12px;border-radius:12px;background:rgba(255,90,106,.15);border:1px solid rgba(255,90,106,.5);font-size:14px;line-height:1.45}
+/* ===== 설정 ===== */
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:20px;z-index:10}
+#modal.show{display:flex}
+.box{width:min(680px,100%);max-height:92vh;overflow:auto;padding:24px;border-radius:22px;background:linear-gradient(160deg,#13244d,#1d1640);border:1px solid var(--line)}
+.box h2{margin:0 0 4px;font-size:20px}
+.box h3{margin:18px 0 6px;font-size:16px;color:var(--gold)}
+.box p{margin:0 0 8px;color:var(--muted);font-size:14px;line-height:1.55}
+.box textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.25);font-size:15px;height:140px;line-height:1.5}
+.row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.btn{padding:12px 18px;border-radius:14px;background:linear-gradient(135deg,var(--gold),#ff9d5c);color:#2a1600;font-weight:800}
+.btn.ghost{background:var(--card);color:var(--text);border:1px solid var(--line);font-weight:600}
+#apimsg{white-space:pre-line;margin-top:8px;font-size:14px;color:var(--muted)}
+input[type=range]{width:100%;padding:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="stage">
+  <div class="view"><div class="slide" id="slide"><img class="bg" id="bg" alt=""></div></div>
+  <div class="bar">
+   <button class="pill" id="prev">◀</button><span class="pg" id="pg"></span><button class="pill" id="next">▶</button>
+   <button class="pill" id="hide">자막 숨기기</button><button class="pill" id="fs">⛶ 전체 화면</button>
+   <span class="hint">← → 슬라이드 · 1 발표 통역 · 2 대화 통역 · 0 끄기</span>
+  </div>
+ </div>
+ <div class="panel">
+  <div class="ph"><div class="logo">🗣️</div><h1>실시간 통역 · 实时翻译<small>釜山海洋中学 · 부산 오션중학교</small></h1></div>
+  <div class="hidden-tools"><span class="chip" id="mode">무료 번역</span><button class="icon" id="set" title="설정 (S)">⚙️</button></div>
+  <div class="warn" id="warn"></div>
+  <div id="feed"><div class="spacer"></div><div class="empty" id="empty"><b>🎤 버튼을 누르고 말씀하세요</b>노란 버튼: 발표 통역 (한국어 → 中文)<br>파란 버튼: 대화 통역 (한국어 ⇄ 中文 자동)</div></div>
+  <div class="mics">
+   <button class="mic" id="m-kz">🎤 발표 통역<small>한국어 → 中文 (키 1)</small></button>
+   <button class="mic" id="m-zk">🔄 대화 통역<small>한국어 ⇄ 中文 (키 2)</small></button>
+  </div>
+  <div class="tools"><button class="pill" id="f-">가−</button><button class="pill" id="f+">가+</button><button class="pill" id="clear">지우기</button></div>
+ </div>
+</div>
+
+<div id="modal"><div class="box">
+ <h2>⚙️ 설정</h2>
+ <h3>🔑 AI 번역</h3>
+ <p id="aiinfo"></p>
+ <div class="row"><button class="btn ghost" id="aitest">연결 확인</button></div>
+ <div id="apimsg"></div>
+ <h3>📘 용어 (한국어=중국어)</h3>
+ <p>한 줄에 하나씩. 이 단어들은 양쪽 방향 모두 정확하게 번역돼요. (예: 海洋中学 → 오션중학교)</p>
+ <textarea id="gltx"></textarea>
+ <h3>🛠️ 인식 교정 (잘못 들린 말=바른 말)</h3>
+ <p>마이크가 자주 잘못 알아듣는 말을 적어 두면, 번역 전에 바로잡아요. 한국어·중국어 모두 쓸 수 있어요.</p>
+ <textarea id="fixtx"></textarea>
+ <h3>↔️ 통역 칸 너비</h3>
+ <input type="range" id="pw" min="22" max="45" step="1">
+ <div class="row"><button class="btn" id="save">저장</button><button class="btn ghost" id="reset">기본값으로</button><button class="btn ghost" id="close">닫기</button></div>
+</div></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem('ocean-pres-'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('ocean-pres-'+k,JSON.stringify(v))}catch(e){}}};
+
+/* ================= 슬라이드 ================= */
+const N=19, D='발표화면_자료/';
+const VIDS=[{"slide":2,"file":"v_intro.mp4","x":189,"y":149,"w":1542,"h":870},{"slide":8,"file":"v_fusion.mp4","x":1142.8,"y":411,"w":313,"h":156},{"slide":11,"file":"v_kbs.mp4","x":128,"y":409,"w":966,"h":546}];
+let cur=0;
+for(let i=1;i<=N;i++){const im=new Image();im.src=D+'s'+String(i).padStart(2,'0')+'.jpg'}
+function show(i){
+  cur=Math.max(0,Math.min(N-1,i));
+  const sl=$('slide'); sl.querySelectorAll('.vz').forEach(e=>{e.querySelector('video').pause();e.remove()});
+  const bg=$('bg'); bg.classList.remove('fade'); void bg.offsetWidth; bg.classList.add('fade');
+  bg.src=D+'s'+String(cur+1).padStart(2,'0')+'.jpg'; $('pg').textContent=(cur+1)+' / '+N;
+  VIDS.filter(v=>v.slide===cur).forEach(v=>{
+    const z=document.createElement('div'); z.className='vz'+(v.w<500?' small':'');
+    z.style.left=(v.x/19.2)+'%'; z.style.top=(v.y/10.8)+'%'; z.style.width=(v.w/19.2)+'%'; z.style.height=(v.h/10.8)+'%';
+    z.innerHTML='<div class="play">▶</div><video preload="metadata" playsinline></video>';
+    const vid=z.querySelector('video'); vid.src=D+v.file;
+    z.onclick=()=>{ if(!z.classList.contains('on')){z.classList.add('on');vid.play()} else if(vid.paused) vid.play(); else vid.pause(); };
+    vid.onended=()=>z.classList.remove('on'); sl.appendChild(z);
+  });
+}
+$('prev').onclick=()=>show(cur-1); $('next').onclick=()=>show(cur+1);
+$('hide').onclick=()=>{document.body.classList.toggle('nosub');$('hide').textContent=document.body.classList.contains('nosub')?'자막 보이기':'자막 숨기기'};
+$('fs').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()};
+
+/* ================= 용어 · 인식 교정 ================= */
+const DEF_GL=`부산 오션중학교=釜山海洋中学
+오션중학교=海洋中学
+오션중=海洋中学
+디지털 스페이스=Digital Space
+꿈나래터=梦想广场
+성장수업=成长课
+과제탐구=课题探究
+자유학기=自由学期
+진로연계학기=生涯衔接学期
+제2외국어=第二外语
+바이브 코딩=Vibe Coding
+바이브코딩=Vibe Coding
+AI 팩토리=AI工厂
+강서구=江西区
+구글 레퍼런스 스쿨=谷歌参考学校
+상하이시 교육위원회=上海市教育委员会
+교장 선생님=校长
+교감 선생님=副校长
+연구부장=教研主任`;
+const DEF_FIX=`오션 중학교=오션중학교
+오선중학교=오션중학교
+오셔중학교=오션중학교
+오숀중학교=오션중학교
+오손중학교=오션중학교
+오석중학교=오션중학교
+오선중=오션중
+오셔중=오션중
+오숀중=오션중
+오손중=오션중
+오석중=오션중
+해양중학교=오션중학교
+해양 중학교=오션중학교
+디지털 스테이스=디지털 스페이스
+꿈나래 터=꿈나래터
+꿈나리터=꿈나래터
+과제 탐구=과제탐구
+성장 수업=성장수업
+海阳中学=海洋中学
+海样中学=海洋中学
+海扬中学=海洋中学
+海洋中学校=海洋中学
+海洋中校=海洋中学
+奥申中学=海洋中学
+欧申中学=海洋中学
+奥森中学=海洋中学
+奥神中学=海洋中学
+Ocean中学=海洋中学
+Ocean 中学=海洋中学
+海洋初中=海洋中学`;
+const KO_OUT_FIX=[['해양중학교','오션중학교'],['해양 중학교','오션중학교'],['해양중','오션중'],['바다중학교','오션중학교'],['꿈의 광장','꿈나래터'],['드림 광장','꿈나래터']];
+let S={dir:'kz',fs:store.get('fs',1),pw:store.get('pw',30),gl:store.get('gl',DEF_GL),fix:store.get('fix',DEF_FIX),model:store.get('model',null)};
+const root=document.documentElement;
+function applyView(){root.style.setProperty('--fs',S.fs);root.style.setProperty('--pw',S.pw)}
+applyView();
+function pairs(t){return t.split('\n').map(l=>l.split('=')).filter(p=>p.length===2&&p[0].trim()&&p[1].trim()).map(p=>[p[0].trim(),p[1].trim()]).sort((a,b)=>b[0].length-a[0].length)}
+function fixInput(t){ for(const [a,b] of pairs(S.fix)) t=t.split(a).join(b); return t }
+function fixOutput(t,dir){ if(!t) return t; if(dir==='zk') for(const [a,b] of KO_OUT_FIX) t=t.split(a).join(b); return t }
+function glForFree(t,dir){ if(dir==='kz'){ for(const [k,v] of pairs(S.gl)) t=t.split(k).join(v) } return t }
+
+/* ================= 서버(파워셸) 연결 확인 ================= */
+let SERVER=false, PROV='openai';
+function setMode(){$('mode').textContent=SERVER?('AI 번역 · '+(PROV==='openai'?'OpenAI':'Gemini')):'무료 번역';$('mode').classList.toggle('ai',SERVER)}
+setMode();
+(async()=>{ if(!/^https?:/.test(location.protocol)) return; try{const r=await fetch('/api/status',{cache:'no-store'}); const j=await r.json(); SERVER=!!j.ai; PROV=j.provider||'openai'}catch(e){} setMode() })();
+
+/* ================= 번역 ================= */
+const DIR={kz:{rec:'ko-KR',from:'ko',to:'zh-CN',src:'Korean',dst:'Simplified Chinese (mainland China)'},
+           zk:{rec:'zh-CN',from:'zh-CN',to:'ko',src:'Chinese',dst:'Korean'}};
+const recent=[];
+async function jfetch(url,opts,ms=15000){const ac=new AbortController();const t=setTimeout(()=>ac.abort(),ms);
+  try{const r=await fetch(url,Object.assign({signal:ac.signal},opts)); if(!r.ok){const e=new Error('HTTP '+r.status);e.status=r.status;throw e} return r} finally{clearTimeout(t)}}
+async function freeTranslate(text,dir){
+  const d=DIR[dir]; const q=glForFree(text,dir);
+  try{const r=await fetch('https://translate.googleapis.com/translate_a/single?client=gtx&dt=t&sl='+d.from+'&tl='+d.to+'&q='+encodeURIComponent(q));
+      if(!r.ok)throw 0; const j=await r.json(); return fixOutput(j[0].map(s=>s[0]).join('').trim(),dir)}
+  catch(e){return null}
+}
+function sysPrompt(dir){
+  const d=DIR[dir]; const gl=pairs(S.gl).map(([k,v])=>k+' = '+v).join('\n');
+  return `You are an expert simultaneous interpreter at an official school visit: the Shanghai Municipal Education Commission delegation is visiting Busan Ocean Middle School in Korea. Korean name: 오션중학교 (오션중). Chinese name: 海洋中学 (釜山海洋中学). When Chinese says 海洋中学 it ALWAYS means 오션중학교 in Korean (never 해양중학교).
+Translate the ${d.src} utterance into natural, fluent, polite ${d.dst}, the way a professional interpreter would say it aloud. Keep it concise for live subtitles. The text comes from speech recognition, so silently fix obvious mis-hearings using context and the glossary. Never add explanations, notes, quotes or romanization. Output ONLY the translation.
+Glossary (Korean = Chinese), use in both directions:
+${gl}`;
+}
+function userMsg(text){ const ctx=recent.slice(-4).map(r=>'- '+r).join('\n'); return (ctx?'Earlier in the conversation (context only, do not translate):\n'+ctx+'\n\n':'')+'Translate:\n'+text }
+/* AI 번역: 글자가 생기는 대로 바로바로 보여 주는 스트리밍 방식 */
+async function aiTranslate(text,dir,onDelta){
+  if(PROV==='gemini'){
+    for(const m of ['gemini-2.5-flash-lite','gemini-2.0-flash','gemini-2.5-flash']){
+      try{ const r=await jfetch('/api/gemini?model='+m,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({systemInstruction:{parts:[{text:sysPrompt(dir)}]},contents:[{role:'user',parts:[{text:userMsg(text)}]}],generationConfig:{temperature:0.2,maxOutputTokens:400}})});
+        const j=await r.json(); const out=((j.candidates||[])[0]?.content?.parts||[]).map(p=>p.text||'').join('').trim(); if(out){onDelta&&onDelta(out);return out} }catch(e){ if(e.status===400||e.status===401||e.status===403) throw e }
+    } throw new Error('fail');
+  }
+  const models=S.model?[S.model,'gpt-4.1-mini','gpt-4o-mini'].filter((m,i,a)=>a.indexOf(m)===i):['gpt-4.1-mini','gpt-4o-mini'];
+  let last;
+  for(const m of models){
+    try{
+      const r=await jfetch('/api/openai/chat/completions',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({model:m,stream:true,temperature:0.2,max_tokens:400,messages:[{role:'system',content:sysPrompt(dir)},{role:'user',content:userMsg(text)}]})},20000);
+      const rd=r.body.getReader(), dec=new TextDecoder(); let buf='', out='';
+      for(;;){ const {done,value}=await rd.read(); if(done) break; buf+=dec.decode(value,{stream:true});
+        let k; while((k=buf.indexOf('\n'))>=0){ const line=buf.slice(0,k).trim(); buf=buf.slice(k+1);
+          if(!line.startsWith('data:')) continue; const data=line.slice(5).trim(); if(data==='[DONE]') continue;
+          try{ const d=JSON.parse(data).choices?.[0]?.delta?.content; if(d){ out+=d; onDelta&&onDelta(fixOutput(out,dir)) } }catch(e){} } }
+      out=fixOutput(out.trim(),dir);
+      if(out){ if(S.model!==m){S.model=m;store.set('model',m)} return out }
+    }catch(e){ last=e; if(e.status===400||e.status===401||e.status===403) throw e }
+  }
+  throw last||new Error('fail');
+}
+async function translateInto(line,text,dir){
+  const tr=line.querySelector('.tr');
+  if(SERVER){
+    try{ let first=true; const out=await aiTranslate(text,dir,t=>{ if(first){tr.classList.remove('pv');first=false} tr.textContent=t; scrollFeed() });
+      tr.classList.remove('pv'); tr.textContent=out; scrollFeed(); return }
+    catch(e){ if(e.status===400||e.status===401||e.status===403) warn('파워셸에 넣은 API 키를 확인해 주세요. 지금은 무료 번역을 쓰고 있어요.') }
+  }
+  const out=await freeTranslate(text,dir); if(out){ tr.classList.remove('pv'); tr.textContent=out; scrollFeed() }
+}
+
+/* ================= 자막 줄 ================= */
+function scrollFeed(){ const f=$('feed'); f.scrollTop=f.scrollHeight }
+function markCurrent(line){
+  const all=[...$('feed').querySelectorAll('.ln:not(.hide)')];
+  all.forEach(e=>e.classList.remove('cur','prev'));
+  const i=all.indexOf(line); if(i>=0){ line.classList.add('cur'); if(all[i-1]) all[i-1].classList.add('prev') }
+}
+function newLine(dir,hidden){
+  $('empty')&&$('empty').remove();
+  const ln=document.createElement('div'); ln.className='ln '+dir+(hidden?' hide':'');
+  ln.innerHTML='<div class="tr"></div><div class="src"></div>'; $('feed').appendChild(ln);
+  const all=$('feed').querySelectorAll('.ln'); if(all.length>60) all[0].remove();
+  if(!hidden){ markCurrent(ln); scrollFeed() } return ln;
+}
+function reveal(line,dir){ line.className='ln '+dir; markCurrent(line); scrollFeed() }
+function remember(t){ recent.push(t); if(recent.length>8) recent.shift() }
+function langOf(t){ const ko=(t.match(/[가-힣]/g)||[]).length, zh=(t.match(/[一-鿿]/g)||[]).length; return ko+zh===0?null:(ko>=zh?'kz':'zk') }
+
+/* ================= 마이크 · 말소리 구간 찾기 ================= */
+const MIC={on:false,ctx:null,stream:null,node:null,src:null,buf:[],pre:[],speaking:false,silence:0,len:0,voiced:0,noise:0.006,onSeg:null};
+const SR16=16000;
+function toWavBlob(chunks){
+  let n=0; chunks.forEach(c=>n+=c.length); const pcm=new Int16Array(n); let o=0;
+  chunks.forEach(c=>{for(let i=0;i<c.length;i++){const v=Math.max(-1,Math.min(1,c[i]));pcm[o++]=v<0?v*32768:v*32767}});
+  const b=new ArrayBuffer(44+pcm.length*2), v=new DataView(b); const w=(p,s)=>{for(let i=0;i<s.length;i++)v.setUint8(p+i,s.charCodeAt(i))};
+  w(0,'RIFF');v.setUint32(4,36+pcm.length*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+  v.setUint32(24,SR16,true);v.setUint32(28,SR16*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,pcm.length*2,true);
+  new Int16Array(b,44).set(pcm); return new Blob([b],{type:'audio/wav'});
+}
+function down(input,rate){ const r=rate/SR16, n=Math.floor(input.length/r), out=new Float32Array(n);
+  for(let i=0;i<n;i++){const a=Math.floor(i*r),b=Math.min(input.length,Math.floor((i+1)*r));let s=0;for(let j=a;j<b;j++)s+=input[j];out[i]=s/Math.max(1,b-a)} return out }
+async function micStart(onSeg,onStart){
+  MIC.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
+  MIC.on=true; MIC.onSeg=onSeg;
+  const ctx=MIC.ctx=new (window.AudioContext||window.webkitAudioContext)();
+  MIC.src=ctx.createMediaStreamSource(MIC.stream); const node=MIC.node=ctx.createScriptProcessor(2048,1,1);
+  MIC.buf=[];MIC.pre=[];MIC.speaking=false;
+  node.onaudioprocess=ev=>{
+    if(!MIC.on) return;
+    const d=down(ev.inputBuffer.getChannelData(0),ctx.sampleRate), dur=d.length/SR16;
+    let e=0; for(let i=0;i<d.length;i++) e+=d[i]*d[i]; const rms=Math.sqrt(e/d.length);
+    if(!MIC.speaking) MIC.noise=MIC.noise*0.95+Math.min(rms,0.05)*0.05;
+    const loud=rms>Math.max(0.02,MIC.noise*3.5);
+    if(!MIC.speaking){
+      MIC.pre.push(d); if(MIC.pre.length>5) MIC.pre.shift();
+      if(loud){ MIC.speaking=true; MIC.buf=MIC.pre.slice(); MIC.pre=[]; MIC.silence=0; MIC.len=0; MIC.voiced=0; onStart&&onStart() }
+    }else{
+      MIC.buf.push(d); MIC.len+=dur; if(loud) MIC.voiced+=dur; MIC.silence=loud?0:MIC.silence+dur;
+      if(MIC.silence>0.6||MIC.len>12){ const seg=MIC.buf; MIC.buf=[]; MIC.speaking=false; MIC.onSeg(seg, MIC.voiced>0.45) }
+    }
+  };
+  MIC.src.connect(node); node.connect(ctx.destination);
+}
+function micStop(){ if(!MIC.on) return; MIC.on=false; try{MIC.node.disconnect();MIC.src.disconnect()}catch(e){} try{MIC.stream.getTracks().forEach(t=>t.stop())}catch(e){} try{MIC.ctx.close()}catch(e){} }
+
+/* ================= OpenAI 받아쓰기 (정확도 높은 모델 + 학교 용어 힌트) ================= */
+const HINT='오션중학교, 海洋中学, 성장수업, 과제탐구, 꿈나래터, 디지털 스페이스, 上海市教育委员会';
+function looksLikeHint(t){ const n=t.replace(/[\s,.，。、]/g,''); const h=HINT.replace(/[\s,.，。、]/g,''); return n.length>3 && (h.includes(n) || ['성장수업','과제탐구','꿈나래터','上海市教育委员会'].filter(w=>t.includes(w)).length>=3) }
+const JUNK=/^(시청해 ?주셔서 감사합니다.*|구독과 좋아요.*|자막.*제공.*|字幕.*|谢谢观看.*|请不吝点赞.*|MBC.*|[\s.。,，…]+)$/;
+async function transcribe(seg,lang){
+  if(PROV!=='openai') return null;
+  const blob=toWavBlob(seg);
+  for(const m of ['gpt-4o-transcribe','gpt-4o-mini-transcribe','whisper-1']){
+    try{ const fd=new FormData(); fd.append('file',blob,'speech.wav'); fd.append('model',m); fd.append('temperature','0'); fd.append('prompt',HINT);
+      if(lang) fd.append('language',lang);
+      const r=await jfetch('/api/openai/audio/transcriptions',{method:'POST',body:fd},20000); const j=await r.json(); let t=(j.text||'').trim();
+      if(!t||JUNK.test(t)||looksLikeHint(t)) return '';
+      return fixInput(t);
+    }catch(e){ if(e.status===401||e.status===403){ warn('파워셸에 넣은 API 키를 확인해 주세요.'); return null } }
+  }
+  return null;
+}
+
+/* ================= ① 발표 통역 (한국어 → 中文) =================
+   말하는 동안: 크롬 음성인식 + 빠른 무료 번역으로 바로 미리 보기
+   말이 끝나면: (AI 있으면) 정확한 받아쓰기 + AI 번역으로 같은 줄을 자연스럽게 다듬기 */
+const SRc=window.SpeechRecognition||window.webkitSpeechRecognition;
+let KZ_REC=false, rec=null, mode=null, draft=null, draftTimer=null, draftSeq=0, chromeText='';
+function warn(m){$('warn').style.display=m?'block':'none';$('warn').textContent=m||''}
+if(!SRc) warn('이 브라우저는 음성 인식을 지원하지 않아요. Chrome(크롬)으로 열어 주세요.');
+function srStart(){
+  const r=new SRc(); rec=r; r.lang='ko-KR'; r.continuous=true; r.interimResults=true; r.maxAlternatives=1;
+  r.onresult=e=>{
+    let interim='', fin='';
+    for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i]; if(x.isFinal) fin+=x[0].transcript; else interim+=x[0].transcript}
+    if(fin.trim()){ chromeText=(chromeText+' '+fin).trim(); if(!KZ_REC){ finalizeFree(fixInput(chromeText)); chromeText=''; return } }
+    const live=fixInput((chromeText+' '+interim).trim()); if(!live) return;
+    if(!draft) draft=newLine('kz');
+    draft.querySelector('.src').textContent=live;
+    clearTimeout(draftTimer); const my=++draftSeq, d=draft;
+    draftTimer=setTimeout(async()=>{ if(live.length<4) return; const t=await freeTranslate(live,'kz'); if(my!==draftSeq||d!==draft||!t) return;
+      const tr=d.querySelector('.tr'); tr.classList.add('pv'); tr.textContent=t; scrollFeed() },350);
+  };
+  r.onerror=e=>{ if(e.error==='not-allowed'||e.error==='service-not-allowed'){ stopAll(); warn('마이크가 막혀 있어요. 주소창 왼쪽 아이콘을 눌러 마이크를 "허용"으로 바꿔 주세요.') } };
+  r.onend=()=>{ if(mode==='kz'&&rec===r) setTimeout(()=>{ if(mode==='kz'&&rec===r) try{srStart()}catch(e){} },120) };
+  try{r.start()}catch(e){}
+}
+function finalizeFree(text){ const ln=draft||newLine('kz'); draft=null; draftSeq++; ln.querySelector('.src').textContent=text; remember(text); translateInto(ln,text,'kz') }
+async function onSegKz(seg,ok){
+  if(!KZ_REC) return;
+  const ln=draft||newLine('kz',true); draft=null; draftSeq++; const fallback=fixInput(chromeText); chromeText='';
+  if(!ok && !fallback){ if(ln.classList.contains('hide')) ln.remove(); return }
+  let text=await transcribe(seg,'ko');
+  if(text===null||text==='') text=fallback;  // 받아쓰기가 비면 크롬이 들은 문장 사용
+  if(!text){ ln.remove(); return }
+  const dir=langOf(text)||'kz';
+  ln.querySelector('.src').textContent=text; reveal(ln,dir); remember(text);
+  await translateInto(ln,text,dir);
+}
+
+/* ================= ② 대화 통역 (한국어 ⇄ 中文 자동) ================= */
+async function onSegAuto(seg,ok){
+  if(!ok) return;
+  const ln=newLine('kz',true);
+  let text, dir;
+  if(PROV==='openai'){
+    text=await transcribe(seg,null); if(!text){ ln.remove(); return }
+    dir=langOf(text); if(!dir){ ln.remove(); return }
+    ln.querySelector('.src').textContent=text; reveal(ln,dir); remember(text);
+    await translateInto(ln,text,dir);
+  }else{
+    const bin=await toWavBlob(seg).arrayBuffer(); let s=''; const u=new Uint8Array(bin); for(let i=0;i<u.length;i+=0x8000) s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));
+    const sys=sysPrompt('kz')+'\n\nThe audio is ONE utterance in Korean or Mandarin. Transcribe it, then translate Korean→Chinese or Chinese→Korean. If no clear speech, lang "none". Return JSON only: {"lang":"ko"|"zh"|"none","text":"...","translation":"..."}';
+    try{ const r=await jfetch('/api/gemini?model=gemini-2.5-flash-lite',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({systemInstruction:{parts:[{text:sys}]},contents:[{role:'user',parts:[{text:'Interpret this.'},{inline_data:{mime_type:'audio/wav',data:btoa(s)}}]}],generationConfig:{temperature:0.1,responseMimeType:'application/json'}})},20000);
+      const j=await r.json(); const res=JSON.parse(((j.candidates||[])[0]?.content?.parts||[]).map(p=>p.text||'').join(''));
+      if(res.lang==='none'||!res.translation){ ln.remove(); return }
+      dir=res.lang==='ko'?'kz':'zk'; ln.querySelector('.src').textContent=fixInput(res.text||''); ln.querySelector('.tr').textContent=fixOutput(res.translation,dir); reveal(ln,dir); remember(res.text||'');
+    }catch(e){ ln.remove() }
+  }
+}
+
+/* ================= 켜기 · 끄기 ================= */
+function setUI(){
+  $('m-kz').classList.toggle('rec',mode==='kz'); $('m-zk').classList.toggle('rec',mode==='auto');
+  $('m-kz').innerHTML=mode==='kz'?'⏹ 발표 통역 끄기<small>한국어 → 中文</small>':'🎤 발표 통역<small>한국어 → 中文 (키 1)</small>';
+  $('m-zk').innerHTML=mode==='auto'?'⏹ 대화 통역 끄기<small>한국어 ⇄ 中文</small>':'🔄 대화 통역<small>한국어 ⇄ 中文 (키 2)</small>';
+}
+function stopAll(){
+  const r=rec; rec=null; try{r&&r.stop()}catch(e){}
+  micStop(); KZ_REC=false; clearTimeout(draftTimer); draftSeq++;
+  if(draft && !draft.querySelector('.tr').textContent){ draft.remove() } draft=null; chromeText='';
+  mode=null; setUI();
+}
+async function startKz(){
+  warn(''); mode='kz'; setUI(); chromeText='';
+  if(SRc) srStart();
+  KZ_REC=false;
+  if(SERVER && PROV==='openai'){ try{ await micStart(onSegKz); KZ_REC=true }catch(e){ KZ_REC=false /* 녹음이 안 되면 크롬 인식 결과를 AI로 번역 */ } }
+}
+async function startAuto(){
+  if(!SERVER){ warn('대화 통역은 AI가 필요해요. 폴더의 「발표 시작.bat」을 더블클릭해서 파워셸에 API 키를 넣고 시작해 주세요.'); return }
+  warn(''); mode='auto'; setUI();
+  try{ await micStart(onSegAuto) }catch(e){ stopAll(); warn('마이크가 막혀 있어요. 주소창 왼쪽 아이콘을 눌러 마이크를 "허용"으로 바꿔 주세요.') }
+}
+function press(m){ const was=mode; stopAll(); if(was===m) return; setTimeout(()=>{ m==='kz'?startKz():startAuto() }, was?250:0) }
+$('m-kz').onclick=()=>press('kz'); $('m-zk').onclick=()=>press('auto');
+$('clear').onclick=()=>{ $('feed').innerHTML='<div class="spacer"></div>'; draft=null };
+$('f+').onclick=()=>{S.fs=Math.min(2,+(S.fs+0.1).toFixed(2));store.set('fs',S.fs);applyView()};
+$('f-').onclick=()=>{S.fs=Math.max(0.6,+(S.fs-0.1).toFixed(2));store.set('fs',S.fs);applyView()};
+
+/* ================= 키보드 ================= */
+document.addEventListener('keydown',e=>{
+  if(e.target.closest('input,textarea')) return;
+  if(['ArrowRight','PageDown','ArrowDown',' '].includes(e.key)){e.preventDefault();show(cur+1)}
+  else if(['ArrowLeft','PageUp','ArrowUp','Backspace'].includes(e.key)){e.preventDefault();show(cur-1)}
+  else if(e.key==='Home') show(0); else if(e.key==='End') show(N-1);
+  else if(e.key==='1') press('kz'); else if(e.key==='2') press('auto'); else if(e.key==='0') stopAll();
+  else if(e.key==='s'||e.key==='S'||e.key==='ㄴ') openSet();
+});
+document.addEventListener('click',e=>{ if(e.target.closest('button')) e.target.closest('button').blur() });
+
+/* ================= 설정 창 ================= */
+function openSet(){$('gltx').value=S.gl;$('fixtx').value=S.fix;$('pw').value=S.pw;$('apimsg').textContent='';
+  $('aiinfo').innerHTML=SERVER?'✅ <b>AI 번역 사용 중</b> ('+(PROV==='openai'?'OpenAI':'Gemini')+') · API 키는 앱이 아니라 <b>파워셸 창</b>에만 있어요.':'지금은 <b>무료 번역</b>이에요. AI 번역을 쓰려면 폴더의 <b>「발표 시작.bat」</b>으로 시작해 주세요.';
+  $('modal').classList.add('show')}
+$('set').onclick=openSet;
+$('close').onclick=()=>$('modal').classList.remove('show');
+$('pw').oninput=()=>{S.pw=+$('pw').value;applyView()};
+$('reset').onclick=()=>{$('gltx').value=DEF_GL;$('fixtx').value=DEF_FIX};
+$('save').onclick=()=>{S.gl=$('gltx').value;S.fix=$('fixtx').value;store.set('gl',S.gl);store.set('fix',S.fix);store.set('pw',S.pw);$('modal').classList.remove('show')};
+$('aitest').onclick=async()=>{
+  if(!SERVER){$('apimsg').textContent='파워셸로 시작하지 않아서 AI 번역이 꺼져 있어요.';return}
+  $('apimsg').textContent='연결 확인 중…'; const t0=performance.now();
+  try{ const out=await aiTranslate('안녕하세요, 저희 오션중학교에 오신 것을 환영합니다','kz');
+    $('apimsg').textContent='✅ 연결 성공! ('+S.model+', '+((performance.now()-t0)/1000).toFixed(1)+'초)\n예시: 안녕하세요, 저희 오션중학교에 오신 것을 환영합니다\n→ '+out;
+  }catch(e){ $('apimsg').textContent='❌ 연결 실패: '+(e.status===400||e.status===401||e.status===403?'API 키를 확인해 주세요':e.status===429?'사용 한도 초과예요':e.status?('오류 '+e.status):'인터넷 연결을 확인해 주세요') }
+};
+show(0); setUI();
+</script>
+</body>
+</html>
