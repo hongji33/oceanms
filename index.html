@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>표선중 우수사례 나눔 발표</title>
+<meta name="claude:search" content="A full-screen presentation web app for sharing a middle school's AI and digital education case with visiting teachers. Slides move with keyboard or a sea-route progress bar at the bottom, with photos, classroom videos and animated figures. It works like a slide deck or keynote, with an overview grid and speaker notes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&display=swap">
+<style>
+:root{color-scheme:light;--sea:#0B57C9;--sea2:#0A3F94;--foam:#DDF3F1;--tang:#13A595;--tang2:#0B7F75;--ink:#0F1B2D;--soft:#4B5A6E;--paper:#F7F9FB;--line:#DDE4EC;--white:#FFFFFF}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;background:#07142B;overflow:hidden}
+body{font-family:'Pretendard Variable',Pretendard,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;background:var(--paper);overflow:hidden}
+.s{position:absolute;inset:0;padding:110px 130px 150px;opacity:0;visibility:hidden;transition:opacity .55s ease,visibility 0s .55s;background:var(--paper);display:flex;flex-direction:column}
+.s.on{opacity:1;visibility:visible;transition:opacity .55s ease}
+.s.blue{background:var(--sea);color:#fff}
+.s .a{opacity:0;transform:translateY(34px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--d,0)*.12s + .15s)}
+.s.on .a{opacity:1;transform:none}
+.s .zi{transform:scale(1.08);transition:transform 6s ease-out}
+.s.on .zi{transform:scale(1)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+h1,h2,h3,p{margin:0}
+.kick{font-size:28px;font-weight:700;color:var(--tang2);margin-bottom:18px;letter-spacing:-.01em}
+.blue .kick{color:#A6F0E5}
+h2{font-size:68px;font-weight:850;line-height:1.12;letter-spacing:-.035em;margin-bottom:48px}
+h3{font-size:36px;font-weight:800;line-height:1.25;letter-spacing:-.02em}
+p{font-size:28px;line-height:1.55;color:var(--soft)}
+.blue p{color:#D6E4FA}
+.big{font-size:150px;font-weight:900;line-height:.95;letter-spacing:-.05em;color:var(--sea)}
+.big{white-space:nowrap}
+.big small{font-size:52px;font-weight:800;letter-spacing:-.02em;margin-left:6px}
+.blue .big{color:#fff}
+.ph{display:block;width:100%;height:100%;object-fit:cover;border-radius:28px}
+.box{position:relative;overflow:hidden;border-radius:28px;background:#cfd8e3}
+.cap{position:absolute;left:0;right:0;bottom:0;padding:60px 28px 22px;background:linear-gradient(transparent,rgba(5,20,45,.78));color:#fff;font-size:24px;font-weight:600}
+.row{display:flex;gap:36px}
+.s > *,.s .g > *,.box,.vwrap{min-height:0}
+.s .g,.s .two,.s .three,.s .steps,.s .stairs,.s .wall,.s .lo,.s .mos,.s .ph2,.s .th,.s .side,.s .list,.s .rows,.s .grid,.s .route,.s .wave{min-height:0}
+.col{display:flex;flex-direction:column;gap:24px}
+.chip{display:inline-flex;align-items:center;font-size:24px;font-weight:700;padding:10px 24px;border-radius:999px;background:var(--foam);color:var(--sea2)}
+.blue .chip{background:rgba(255,255,255,.16);color:#fff}
+.card{background:#fff;border-radius:28px;padding:38px 40px;box-shadow:0 1px 0 var(--line),0 18px 40px -24px rgba(11,87,201,.35)}
+.card h3{margin-bottom:10px}
+.card p{font-size:25px}
+.lbl{font-size:24px;font-weight:800;color:var(--tang2);margin-bottom:8px}
+.blue .card{background:rgba(255,255,255,.1);box-shadow:none}
+.blue .card p{color:#D6E4FA}
+.blue .lbl{color:#A6F0E5}
+video{display:block;background:#000}
+.vwrap{position:relative;border-radius:28px;overflow:hidden;background:#000}
+.vwrap video{width:100%;height:100%;object-fit:cover}
+.snd{position:absolute;right:20px;top:20px;border:0;border-radius:999px;padding:12px 22px;font:700 22px 'Pretendard Variable',sans-serif;background:rgba(255,255,255,.92);color:var(--ink);cursor:pointer}
+.snd:focus-visible,.stop:focus-visible,#tools button:focus-visible{outline:4px solid var(--tang);outline-offset:3px}
+
+/* characters */
+.tg-b{animation:hop 1.6s cubic-bezier(.4,0,.6,1) infinite;transform-origin:60px 118px}
+.tg-leaf{animation:sway 2.4s ease-in-out infinite;transform-origin:62px 24px}
+.wv-b{animation:roll 2.6s ease-in-out infinite;transform-origin:72px 118px}
+.eyes{animation:blink 4.2s infinite;transform-box:fill-box;transform-origin:center}
+.wv .eyes{animation-delay:1.3s}
+@keyframes hop{0%,100%{transform:translateY(0) scale(1,1)}40%{transform:translateY(-14px) scale(.97,1.03)}55%{transform:translateY(-14px)}85%{transform:translateY(0) scale(1.05,.95)}}
+@keyframes sway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(8deg)}}
+@keyframes roll{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(3deg)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.duo{position:absolute;display:flex;align-items:flex-end;gap:6px;z-index:5;pointer-events:none}
+.duo .tg{width:190px;height:196px}
+.duo .wv{width:240px;height:198px;margin-left:-40px}
+.duo .bub{position:absolute;left:30px;top:-70px;background:#fff;color:#0A3F94;font-weight:800;font-size:30px;padding:14px 28px;border-radius:999px;box-shadow:0 16px 30px -16px rgba(6,30,70,.6);white-space:nowrap;animation:pop .6s cubic-bezier(.3,1.6,.5,1) both;animation-delay:.9s}
+.duo .bub::after{content:"";position:absolute;left:60px;bottom:-12px;border:12px solid transparent;border-top-color:#fff;border-bottom:0}
+@keyframes pop{from{opacity:0;transform:scale(.5) translateY(20px)}to{opacity:1;transform:none}}
+.hearts{position:absolute;left:150px;top:-30px}
+.hearts i{position:absolute;font-style:normal;color:#FF8FB1;font-size:34px;opacity:0;animation:float 3s ease-out infinite}
+.hearts i:nth-child(2){left:40px;animation-delay:1s;font-size:26px}.hearts i:nth-child(3){left:-30px;animation-delay:2s;font-size:22px}
+@keyframes float{0%{opacity:0;transform:translateY(20px) scale(.6)}20%{opacity:1}100%{opacity:0;transform:translateY(-90px) scale(1)}}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 cover -->
+<style>
+#cover{padding:0;background:#0A3F94}
+#cover video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#cover .veil{position:absolute;inset:0;background:linear-gradient(100deg,rgba(9,52,125,.96) 0%,rgba(11,87,201,.86) 38%,rgba(11,87,201,.15) 72%,rgba(11,87,201,0) 100%)}
+#cover .in{position:absolute;left:130px;top:170px;width:1050px;color:#fff}
+#cover h1{font-size:118px;font-weight:900;line-height:1.04;letter-spacing:-.05em;margin:26px 0 34px}
+#cover .sub{font-size:40px;color:#E5EEFC;font-weight:500}
+#cover .who{display:flex;gap:18px;margin-top:44px}
+#cover .desig{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+#cover .desig span{font-size:26px;font-weight:700;color:#fff;padding:10px 24px;border-radius:999px;border:2px solid rgba(255,255,255,.55);background:rgba(255,255,255,.08)}
+#cover .who span{font-size:28px;font-weight:800;padding:14px 30px;border-radius:999px;background:#fff;color:var(--sea2)}
+#cover .who span:first-child{background:var(--tang);color:#fff}
+#cover .date{font-size:30px;font-weight:700;color:#A6F0E5}
+</style>
+<section class="s" id="cover" data-sec="0" data-note="안녕하세요. 부산 오션중학교 교육연구부장 홍지연입니다. 제주에서 먼 길 와 주신 표선중학교 교장선생님과 선생님들, 진심으로 환영합니다. 오늘은 저희 학교가 AI·디지털 교육을 어떻게 운영해 왔는지, 잘된 점과 노하우를 솔직하게 나누겠습니다.">
+<video src="media/v_reel.mp4" poster="media/school.jpg" muted loop playsinline data-bg></video>
+<div class="veil"></div>
+<div class="in">
+<p class="date a">2027. 1. 11.(월) · 제주 표선중학교 선생님들과 함께</p>
+<h1 class="a" style="--d:1">디지털선도학교<br>운영 우수사례 나눔</h1>
+<p class="sub a" style="--d:2">AI로 배우고, AI로 가르치다 — 부산 오션중학교 이야기</p>
+<div class="desig a" style="--d:3"><span>AI·디지털 활용교육 선도학교</span><span>AI·디지털 기반 교육 지원학교</span></div>
+<div class="who a" style="--d:4"><span>부산 오션중학교</span><span>교육연구부장 홍지연</span></div>
+</div>
+
+</section>
+
+<!-- agenda -->
+<style>
+#agenda{gap:0}
+#agenda .road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;flex:1;margin-top:10px}
+#agenda .st{position:relative;border-radius:32px;overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:flex-end}
+#agenda .st img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#agenda .st::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,63,148,.05) 25%,rgba(8,40,95,.94) 100%)}
+#agenda .st div{position:relative;z-index:1;padding:34px 34px 38px}
+#agenda .st b{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--tang);font-size:30px;font-weight:900;margin-bottom:16px}
+#agenda .st h3{font-size:46px;color:#fff;margin-bottom:8px}
+#agenda .st p{color:#E3ECFA;font-size:24px}
+#agenda .ends{display:flex;justify-content:space-between;margin-top:26px;font-size:26px;font-weight:700;color:var(--soft)}
+</style>
+<section class="s" id="agenda" data-sec="0" data-note="오늘은 저희 학교가 한 해 동안 운영한 방식, 배우기, 쓰기, 만들기, 나누기의 네 단계 순서로 말씀드리겠습니다. 앞에 학교와 사업 개요를 짧게 소개하고, 마지막에 운영 노하우와 표선중학교에 드리는 제안으로 마무리하겠습니다.">
+<p class="kick a">오늘의 순서</p>
+<h2 class="a" style="--d:1">한 해를 네 걸음으로 나누어 보여 드립니다</h2>
+<div class="road">
+<div class="st a" style="--d:2"><img class="zi" src="media/tcamp1.jpg" alt="교원 연수"><div><b>1</b><h3>배우기</h3><p>교원 연수 7회 · 교사동아리 · 전학공</p></div></div>
+<div class="st a" style="--d:3"><img class="zi" src="media/cl1.jpg" alt="AI 활용 수업"><div><b>2</b><h3>쓰기</h3><p>15개 교과 43개 수업에 AI·디지털</p></div></div>
+<div class="st a" style="--d:4"><img class="zi" src="media/fac1.jpg" alt="학생 웹앱 체험 부스"><div><b>3</b><h3>만들기</h3><p>학생이 만든 웹앱 37종 이상</p></div></div>
+<div class="st a" style="--d:5"><img class="zi" src="media/coach1.jpg" alt="학부모 연수"><div><b>4</b><h3>나누기</h3><p>학부모 · 지역 · 부산 전역으로</p></div></div>
+</div>
+<div class="ends a" style="--d:6"><span>앞: 학교와 사업 개요</span><span>뒤: 운영 노하우와 표선중에 드리는 제안</span></div>
+</section>
+
+<!-- 3 glance -->
+<style>
+#glance{flex-direction:row;padding:0}
+#glance .pic{width:52%;position:relative;overflow:hidden}
+#glance .pic img{width:100%;height:100%;object-fit:cover}
+#glance .r{flex:1;padding:110px 110px 150px 90px;display:flex;flex-direction:column}
+#glance .grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;flex:1}
+#glance .grid > div{background:#fff;border-radius:28px;padding:30px 36px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 1px 0 var(--line),0 18px 40px -26px rgba(11,87,201,.35)}
+#glance .big{font-size:104px}
+#glance .grid{min-height:0}
+#glance .grid > div{min-height:0;padding:22px 32px}
+#glance .chip{font-size:21px;padding:8px 18px}
+#glance .grid p{font-size:26px;margin-top:6px}
+</style>
+<section class="s" id="glance" data-sec="1" data-note="오션중학교는 부산 강서구 명지오션시티에 있는 학교로, 30학급에 학생 817명, 교직원 72명입니다. AI·디지털 수업을 위한 디지털 스페이스 3개 실을 갖추고 있고, AI·디지털 기반 교육 지원학교이자 구글 레퍼런스 스쿨입니다.">
+<div class="pic"><img class="zi" src="media/school.jpg" alt="오션중학교 전경"></div>
+<div class="r">
+<p class="kick a">학교 소개</p>
+<h2 class="a" style="--d:1">한눈에 보는<br>오션중학교</h2>
+<div class="grid">
+<div class="a" style="--d:2"><span class="big" data-n="30">30</span><p>학급 · 학년별 10학급</p></div>
+<div class="a" style="--d:3"><span class="big" data-n="817">817</span><p>학생</p></div>
+<div class="a" style="--d:4"><span class="big" data-n="72">72</span><p>교직원</p></div>
+<div class="a" style="--d:5"><span class="big" data-n="3">3</span><p>디지털 스페이스 실</p></div>
+</div>
+<div class="row a" style="--d:6;gap:10px;margin-top:24px;flex-wrap:wrap"><span class="chip">AI·디지털 활용교육 선도학교</span><span class="chip">AI·디지털 기반 교육 지원학교</span><span class="chip">구글 레퍼런스 스쿨</span></div>
+</div>
+</section>
+
+<!-- plan -->
+<style>
+#plan .goals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+#plan .goals .card h3{font-size:36px}
+#plan .goals .card p{font-size:24px}
+#plan .flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:44px;flex:1;min-height:0}
+#plan .fl{position:relative;padding:34px 40px 34px 56px;background:var(--sea);color:#fff;clip-path:polygon(0 0,calc(100% - 40px) 0,100% 50%,calc(100% - 40px) 100%,0 100%,40px 50%);display:flex;flex-direction:column;justify-content:center}
+#plan .fl:first-child{clip-path:polygon(0 0,calc(100% - 40px) 0,100% 50%,calc(100% - 40px) 100%,0 100%);padding-left:40px}
+#plan .fl:nth-child(2){background:#1C6AD6}#plan .fl:nth-child(3){background:#2E80E4}#plan .fl:nth-child(4){background:var(--tang)}
+#plan .fl small{font-size:22px;font-weight:800;opacity:.85}
+#plan .fl h3{font-size:46px;color:#fff;margin:4px 0 6px}
+#plan .fl p{color:rgba(255,255,255,.9);font-size:23px}
+</style>
+<section class="s" id="plan" data-sec="1" data-note="저희 사업의 이름은 AI·디지털 활용 선도학교이자 AI·디지털 기반 교육 지원학교입니다. 목표는 세 가지였습니다. 수업 도구를 직접 만드는 교사, AI와 함께 탐구하고 만드는 학생, 그리고 그 경험을 지역과 나누는 학교입니다. 이를 위해 배우기, 쓰기, 결과물 만들기, 나누기의 네 단계로 한 해를 설계했습니다.">
+<p class="kick a">사업 개요 · AI·디지털 활용교육 선도학교 · AI·디지털 기반 교육 지원학교 · 2026. 3.~2027. 2.</p>
+<h2 class="a" style="--d:1;margin-bottom:36px">AI·디지털로 수업을 바꾸고, 그 경험을 지역과 나누는 학교</h2>
+<div class="goals">
+<div class="card a" style="--d:2"><p class="lbl">교원</p><h3>도구를 만드는 교사</h3><p>생성형 AI·바이브코딩 연수로 자기 수업에 맞는 웹앱과 자료를 직접 만든다</p></div>
+<div class="card a" style="--d:3"><p class="lbl">학생</p><h3>AI와 함께 만드는 학생</h3><p>교과 수업과 성장수업·과제탐구에서 AI를 탐구 파트너로 쓰며 결과물을 만든다</p></div>
+<div class="card a" style="--d:4"><p class="lbl">지역</p><h3>배움을 나누는 학교</h3><p>연수·캠프·교사동아리로 강서구와 부산 전역의 교원·학생·학부모와 나눈다</p></div>
+</div>
+<div class="flow">
+<div class="fl a" style="--d:3"><small>STEP 1</small><h3>배우기</h3><p>교원 연수 · 전학공 · 동아리</p></div>
+<div class="fl a" style="--d:4"><small>STEP 2</small><h3>쓰기</h3><p>15개 교과 43개 수업</p></div>
+<div class="fl a" style="--d:5"><small>STEP 3</small><h3>만들기</h3><p>웹앱 · 영상 · 지도안</p></div>
+<div class="fl a" style="--d:6"><small>STEP 4</small><h3>나누기</h3><p>지역 연수 · 캠프 · 체험 부스</p></div>
+</div>
+</section>
+
+<!-- year -->
+<style>
+#year{padding:0;flex-direction:row}
+#year .l{width:44%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,minmax(0,1fr));gap:8px;padding:8px}
+#year .l img{width:100%;height:100%;object-fit:cover;border-radius:16px}
+#year .r{flex:1;padding:110px 120px 150px 80px;display:flex;flex-direction:column}
+#year .q{display:grid;grid-template-columns:1fr 1fr;gap:34px 40px;flex:1;align-content:center}
+#year .q div{border-top:6px solid #fff;padding-top:22px}
+#year .q div:first-child{border-color:var(--tang)}
+#year .big{font-size:128px}
+#year .q p{font-size:26px;margin-top:6px}
+</style>
+<section class="s blue" id="year" data-sec="1" data-note="한 해를 숫자로 먼저 보여 드리면, 교원 연수 7회에 연인원 421명이 참여했고, 15개 교과 43개 수업에서 AI·디지털 도구를 썼습니다. 학생이 만든 웹앱은 37종이 넘고, 학생 창의캠프에는 8개교가 함께했습니다. 연수와 캠프 참여 학교는 부산 전역 216개교였습니다.">
+<div class="l" aria-hidden="true"><img src="media/anti1.jpg" alt=""><img src="media/cl3.jpg" alt=""><img src="media/fac2.jpg" alt=""><img src="media/robot1.jpg" alt=""><img src="media/coach2.jpg" alt=""><img src="media/camp1.jpg" alt=""></div>
+<div class="r">
+<p class="kick a">한눈에 보는 2026</p>
+<h2 class="a" style="--d:1;color:#fff;margin-bottom:20px">숫자로 본 한 해</h2>
+<div class="q">
+<div class="a" style="--d:2"><span class="big" data-n="421">421</span><p>교원 연수 7회 연인원(명)</p></div>
+<div class="a" style="--d:3"><span class="big" data-n="43">43</span><p>AI·디지털 활용 수업 (15개 교과)</p></div>
+<div class="a" style="--d:4"><span class="big" data-n="37">37</span><p>학생 제작 웹앱 (종 이상)</p></div>
+<div class="a" style="--d:5"><span class="big" data-n="216">216</span><p>연수·캠프 참여 학교 (부산 전역)</p></div>
+</div>
+</div>
+</section>
+
+<!-- tbars -->
+<style>
+#tbars .g{display:grid;grid-template-columns:1fr 520px;gap:60px;flex:1;min-height:0}
+#tbars .rows{display:flex;flex-direction:column;justify-content:space-between}
+#tbars .r{display:grid;grid-template-columns:430px 1fr;gap:26px;align-items:center}
+#tbars .r h3{font-size:28px}
+#tbars .r p{font-size:21px}
+#tbars .bar{height:52px;border-radius:12px;background:var(--foam);position:relative;overflow:hidden}
+#tbars .bar i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:12px;background:var(--sea);transition:width 1.2s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--d,0)*.12s + .3s)}
+#tbars.on .bar i{width:var(--w)}
+#tbars .bar b{position:absolute;left:calc(var(--w) + 16px);top:50%;transform:translateY(-50%);font-size:26px;font-weight:800;color:var(--ink);white-space:nowrap}
+#tbars .bar.in b{left:20px;color:#fff}
+#tbars .r.us .bar i{background:var(--tang)}
+#tbars .side{display:flex;flex-direction:column;gap:22px}
+#tbars .side .card{flex:1;display:flex;flex-direction:column;justify-content:center}
+#tbars .side .big{font-size:110px}
+</style>
+<section class="s" id="tbars" data-sec="2" data-note="첫 단계는 배우기입니다. 올해 교원 연수를 7번 열었고 연인원 421명이 참여했습니다. 위의 두 연수는 강서구와 부산 전역 선생님께 연 연수이고, 주황색으로 표시한 연수는 우리 학교 선생님을 위한 연수입니다. 본교 선생님만 보면 연인원 70명이 넘게 연수를 들으셨습니다.">
+<p class="kick a">STEP 1 · 배우기</p>
+<h2 class="a" style="--d:1;margin-bottom:36px">교원 연수 7회, 연인원 421명</h2>
+<div class="g">
+<div class="rows">
+<div class="r a" style="--d:2"><div><h3>미래교육 방향 연수</h3><p>4. 8. · 부산 200개교</p></div><div class="bar in" style="--w:100%"><i></i><b>273명</b></div></div>
+<div class="r a" style="--d:3"><div><h3>구글·제미나이 자율연수</h3><p>3. 30.~4. 6. · 강서구 6개교</p></div><div class="bar" style="--w:16.8%"><i></i><b>46명</b></div></div>
+<div class="r a" style="--d:4"><div><h3>바이브코딩 교사연수</h3><p>5. 8.~6. 5. · 부산 21개교</p></div><div class="bar" style="--w:11%"><i></i><b>30명</b></div></div>
+<div class="r us a" style="--d:5"><div><h3>제미나이·안티그래비티 연수</h3><p>11. 4.~11. 11. · 본교</p></div><div class="bar" style="--w:9.9%"><i></i><b>27명</b></div></div>
+<div class="r us a" style="--d:6"><div><h3>클로드 AI 활용 교원 연수</h3><p>11. 24. · 본교</p></div><div class="bar" style="--w:8.1%"><i></i><b>22명</b></div></div>
+<div class="r us a" style="--d:7"><div><h3>여름방학 교원 바이브코딩캠프</h3><p>7. 23.~24. · 본교</p></div><div class="bar" style="--w:5.9%"><i></i><b>16명</b></div></div>
+<div class="r us a" style="--d:8"><div><h3>앱스 스크립트 제작 연수</h3><p>6. 10. · 본교</p></div><div class="bar" style="--w:2.6%"><i></i><b>7명</b></div></div>
+</div>
+<div class="side">
+<div class="card a" style="--d:3"><p class="lbl">지역 교원 대상</p><span class="big">3<small>회</small></span><p>강서구·부산 전역 교원 349명</p></div>
+<div class="card a" style="--d:5;background:#E3F6F3"><p class="lbl">본교 교원 대상</p><span class="big" style="color:var(--tang)">4<small>회</small></span><p>방과 후와 방학을 쪼개어 연인원 72명</p></div>
+</div>
+</div>
+</section>
+
+<!-- t1 gws -->
+<style>
+#t1 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:40px;flex:1}
+#t1 .two > div{display:flex;flex-direction:column;gap:14px;min-height:0}
+#t1 .box{flex:1;min-height:0}
+#t1 .n{font-size:92px;font-weight:900;color:var(--sea);letter-spacing:-.04em;line-height:1}
+#t1 .n small{font-size:38px}
+#t1 .meta{display:flex;align-items:flex-end;gap:26px}
+#t1 p{font-size:24px}
+</style>
+<section class="s" id="t1" data-sec="2" data-note="학년 초에는 강서구 6개교 46명이 참여한 구글 워크스페이스와 제미나이 자율연수로 시작했습니다. 클래스룸과 과제 배포처럼 다음 날 바로 쓸 수 있는 것부터 실습했습니다. 4월에는 대면·비대면을 함께 열어 부산 전역 200개교 273명이 참여했고, 교장·교감선생님 41분도 함께하셨습니다.">
+<p class="kick a">STEP 1 · 배우기 · 학년 초</p>
+<h2 class="a" style="--d:1">다음 날 바로 쓰는 실습에서 시작</h2>
+<div class="two">
+<div class="a" style="--d:2"><div class="box"><img class="ph zi" src="media/gws.jpg" alt="구글 워크스페이스 연수"></div>
+<div class="meta"><span class="n">46<small>명</small></span><div><p class="lbl">3. 30. · 4. 6. · 대면 실습 · 강서구 6개교</p><h3>구글 워크스페이스·제미나이 자율연수</h3></div></div>
+<p>구글 클래스룸, 원클릭 과제 배포, 채점기준표, AI로 강의안·수업자료 만들기</p></div>
+<div class="a" style="--d:3"><div class="box"><img class="ph zi" src="media/big2.jpg" alt="미래교육 방향 연수"></div>
+<div class="meta"><span class="n">273<small>명</small></span><div><p class="lbl">4. 8. · 대면·비대면 동시 · 부산 200개교</p><h3>AI 활용교육 사례로 보는 미래교육의 방향</h3></div></div>
+<p>AI 윤리, 업무 간소화, NotebookLM, 바이브코딩 프롬프트 · 교장·교감 41명 참여</p></div>
+</div>
+</section>
+
+<!-- t2 vibe -->
+<style>
+#t2 .g{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr);gap:36px;flex:1}
+#t2 .c{display:flex;flex-direction:column;gap:18px;min-height:0}
+#t2 .c .box{flex:none;height:360px}
+#t2 .c .card{flex:1}
+#t2 .c .card{padding:30px 36px}
+#t2 .tag2{display:flex;gap:12px;flex-wrap:wrap}
+</style>
+<section class="s" id="t2" data-sec="2" data-note="5월과 6월에는 부산대 AI융합교육원 김경민 교수님을 모시고 바이브코딩 교사연수를 기초반과 중급반으로 열었습니다. 참여하신 30분 모두 학급 맞춤 웹앱을 직접 만들어 배포했습니다. 여름방학에는 본교 선생님 16분이 이틀 동안 교원 바이브코딩캠프에 참여해 업무, 수업, 담임 분야 웹앱을 한 분당 4개 이상 만드셨습니다.">
+<p class="kick a">STEP 1 · 배우기 · 바이브코딩</p>
+<h2 class="a" style="--d:1">말로 설명하면 앱이 되는 경험</h2>
+<div class="g">
+<div class="c a" style="--d:2"><div class="box"><img class="ph" src="media/dokdo.jpg" alt="학급 웹앱 우리 땅 독도"><span class="cap">완성해 배포한 학급 웹앱 「우리 땅 독도」</span></div>
+<div class="card"><p class="lbl">5. 8.~6. 5. · 기초반·중급반 6회 12시간 · 부산 21개교</p><h3>AI와 함께 만드는 나만의 앱 — 30명 전원 웹앱 배포</h3><p>Gemini · GitHub Pages(기초) → AI Studio · Gemini API · Supabase · Vercel(중급)</p></div></div>
+<div class="c a" style="--d:3"><div class="box"><img class="ph" src="media/tcamp1.jpg" alt="여름방학 교원 바이브코딩캠프"><span class="cap">여름방학 교원 바이브코딩캠프</span></div>
+<div class="card"><p class="lbl">7. 23.~24. · 2일 집중 캠프 · 본교 교원 16명</p><h3>한 분당 웹앱 4개 이상 — 업무·수업·담임</h3><p>Gemini · ChatGPT · Claude · Vercel · Supabase로 기획부터 배포까지</p></div></div>
+</div>
+</section>
+
+<!-- t3 agents -->
+<style>
+#t3 .g{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:minmax(0,1fr);gap:36px;flex:1}
+#t3 .main{display:flex;flex-direction:column;gap:18px;min-height:0}
+#t3 .main .box{flex:1;min-height:0}
+#t3 .side{display:grid;grid-template-rows:repeat(2,minmax(0,1fr));gap:22px;min-height:0}
+#t3 .mini{display:grid;grid-template-columns:200px 1fr;gap:22px;background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 16px 36px -26px rgba(11,87,201,.4)}
+#t3 .mini img{width:100%;height:100%;object-fit:cover}
+#t3 .mini div{padding:26px 26px 26px 0;display:flex;flex-direction:column;justify-content:center}
+#t3 .mini h3{font-size:30px}
+#t3 .mini p{font-size:22px}
+#t3 .mini .n{font-size:64px;font-weight:900;color:var(--tang);line-height:1;letter-spacing:-.04em}
+</style>
+<section class="s" id="t3" data-sec="2" data-note="2학기에는 한 단계 더 나아갔습니다. 11월 제미나이와 안티그래비티 연수에는 본교 선생님 27분이 참여해, 설치형 AI 에이전트로 자기 수업 웹앱을 만들고 GitHub로 인터넷에 배포했습니다. 11월 24일 클로드 AI 연수에는 22분, 6월 앱스 스크립트 연수에는 7분이 참여하셨습니다. 연수 자료와 웹앱은 모두 학교 나눔터에 모았습니다.">
+<p class="kick a">STEP 1 · 배우기 · 2학기 심화</p>
+<h2 class="a" style="--d:1">AI 에이전트로 내 수업 웹앱을 배포까지</h2>
+<div class="g">
+<div class="main a" style="--d:2"><div class="box"><img class="ph zi" src="media/anti2.jpg" alt="제미나이와 안티그래비티 교사 연수"><span class="cap">“SaaS는 메뉴판, 에이전트는 요리사” — 설치형 AI 에이전트를 배우는 교원들</span></div>
+<div class="row" style="gap:28px;align-items:flex-end"><span class="big" style="font-size:110px">27<small>명</small></span><div><p class="lbl">11. 4.~11. 11. · 2회 6시간 · 본교 교원</p><h3>제미나이와 안티그래비티 교사 연수</h3><p>Antigravity · ORCA로 여러 AI 연결 · GitHub Pages 배포 · 휴대폰으로 이어서 작업</p></div></div></div>
+<div class="side">
+<div class="mini a" style="--d:3"><img src="media/claude1.jpg" alt="클로드 AI 활용 교원 연수"><div><span class="n">22명</span><h3>클로드 AI 활용 연수</h3><p>11. 24. · 교육자료 제작과 GitHub 배포</p></div></div>
+<div class="mini a" style="--d:4"><img src="media/apps1.jpg" alt="앱스 스크립트 제작 연수"><div><span class="n">7명</span><h3>앱스 스크립트 제작 연수</h3><p>6. 10. · 업무용 웹앱, 프롬프트 자료를 패들렛에</p></div></div>
+</div>
+</div>
+</section>
+
+<!-- t4 community -->
+<style>
+#t4 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:30px;flex:1}
+#t4 .co{display:flex;flex-direction:column;background:#fff;border-radius:30px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 20px 44px -28px rgba(11,87,201,.45);min-height:0}
+#t4 .co img{width:100%;height:390px;flex:none;object-fit:cover}
+#t4 .co div{flex:1}
+#t4 .co div{padding:28px 34px 34px}
+#t4 .co h3{font-size:34px;margin-bottom:8px}
+#t4 .co p{font-size:23px}
+#t4 .co .n{font-size:30px;font-weight:900;color:var(--sea);margin-bottom:6px}
+</style>
+<section class="s" id="t4" data-sec="2" data-note="연수가 일회성으로 끝나지 않도록 함께 배우는 공동체를 만들었습니다. 강서구 3개교 15분이 참여한 교사동아리 강서AI리더스는 맞춤 코칭과 구글 공인 자격 취득을 지원했습니다. 본교 전문적학습공동체 오션AI나눔에서는 8분이 AI·디지털 수업지도안 8종을 만들었습니다. 5월에는 교직원 7명이 구글코리아를 방문해 최신 동향을 살펴보았습니다.">
+<p class="kick a">STEP 1 · 배우기 · 함께 배우는 교사</p>
+<h2 class="a" style="--d:1">연수가 끝나도 이어지는 교사 공동체</h2>
+<div class="three">
+<div class="co a" style="--d:2"><img src="media/leaders1.jpg" alt="강서AI리더스 연수"><div><p class="n">강서구 3개교 15명 · 5~11월</p><h3>교사동아리 「강서AI리더스」</h3><p>수업 사례 공유, 1:1 맞춤 코칭, 구글 공인 교육자·트레이너 자격 취득 지원</p></div></div>
+<div class="co a" style="--d:3"><img src="media/cl10.jpg" alt="AI 활용 수업"><div><p class="n">본교 교원 8명 · 4~12월</p><h3>전학공 「오션AI나눔」</h3><p>국어·과학·미술·영어·기술·가정·특수 AI·디지털 수업지도안 8종 개발</p></div></div>
+<div class="co a" style="--d:4"><img src="media/google.jpg" alt="구글코리아 방문"><div><p class="n">교직원 7명 · 5. 27.</p><h3>선진기관 방문 — 구글코리아</h3><p>AI·디지털 교육 최신 동향과 학교 적용 사례 탐색</p></div></div>
+</div>
+</section>
+<!-- 5 ccc -->
+<style>
+#ccc .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;flex:1}
+#ccc .t{position:relative;border-radius:32px;overflow:hidden;color:#fff}
+#ccc .t img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#ccc .t::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,63,148,.1) 30%,rgba(8,40,95,.92) 100%)}
+#ccc .t div{position:absolute;left:40px;right:40px;bottom:38px;z-index:1}
+#ccc .t .L{font-size:170px;font-weight:900;line-height:.8;letter-spacing:-.05em;color:#fff;position:absolute;left:36px;top:34px;z-index:1;text-shadow:0 10px 40px rgba(0,0,0,.3)}
+#ccc .t .ds{font-size:24px;font-weight:800;color:#A6F0E5;margin-bottom:8px}
+#ccc .t h3{font-size:40px;margin-bottom:10px}
+#ccc .t p{color:#E3ECFA;font-size:26px}
+</style>
+<section class="s" id="ccc" data-sec="3" data-note="저희 학교의 AI 수업 모델은 C-C-C입니다. Connected, Collaborative, Creative의 첫 글자입니다. 디지털 스페이스 1실은 삶과 연결하여 배움이 일어나는 곳, 2실은 AI와 친구가 협력해 실제 문제 해결 아이디어를 나누는 곳, 3실은 결과물을 산출하는 곳입니다. 공간마다 수업의 역할을 정해 두니 선생님들이 수업을 설계하기가 훨씬 쉬워졌습니다.">
+<p class="kick a">STEP 2 · 쓰기 · AI 수업 모델 C-C-C</p>
+<h2 class="a" style="--d:1">공간마다 수업의 역할이 있습니다</h2>
+<div class="three">
+<div class="t a" style="--d:2"><img class="zi" src="media/ds1.jpg" alt="디지털 스페이스 1실 수업"><span class="L">C</span><div><p class="ds">DS 1 · Connected</p><h3>삶과 연결하기</h3><p>삶과 연결하여 배움이 일어나는 곳</p></div></div>
+<div class="t a" style="--d:3"><img class="zi" src="media/ds2.jpg" alt="디지털 스페이스 2실 협력 수업"><span class="L">C</span><div><p class="ds">DS 2 · Collaborative</p><h3>AI·친구와 협력하기</h3><p>AI와 친구가 협력해 실제 문제 해결 아이디어를 나누는 곳</p></div></div>
+<div class="t a" style="--d:4"><img class="zi" src="media/ds3.jpg" alt="디지털 스페이스 3실 결과물 발표"><span class="L">C</span><div><p class="ds">DS 3 · Creative</p><h3>창의적으로 만들기</h3><p>아이디어를 실제 결과물로 산출하는 곳</p></div></div>
+</div>
+</section>
+
+<!-- class43 -->
+<style>
+#class43 .g{display:grid;grid-template-columns:1.2fr 1fr;grid-template-rows:minmax(0,1fr);gap:44px;flex:1}
+#class43 .mos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:12px;min-height:0}
+#class43 .mos img{width:100%;height:100%;object-fit:cover;border-radius:16px}
+#class43 .r{display:flex;flex-direction:column;gap:14px;min-height:0}
+#class43 .tl{display:grid;grid-template-columns:200px 1fr 50px;gap:16px;align-items:center}
+#class43 .tl span{font-size:24px;font-weight:700}
+#class43 .tl .bar{height:30px;border-radius:8px;background:var(--foam);overflow:hidden}
+#class43 .tl .bar i{display:block;height:100%;width:0;background:var(--sea);border-radius:8px;transition:width 1.1s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--d,0)*.12s + .3s)}
+#class43.on .tl .bar i{width:var(--w)}
+#class43 .tl b{font-size:26px;font-weight:900;color:var(--sea)}
+#class43 .ch{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+#class43 .ch div{background:#fff;border-radius:20px;padding:20px 24px;box-shadow:0 1px 0 var(--line)}
+#class43 .ch h3{font-size:25px;margin-bottom:4px}
+#class43 .ch p{font-size:20px;line-height:1.45}
+</style>
+<section class="s" id="class43" data-sec="3" data-note="두 번째 단계는 쓰기입니다. 선생님들이 배운 것을 교과 수업으로 바로 옮겨 15개 교과 43개 수업에서 AI·디지털 도구를 썼습니다. 가장 많이 쓴 도구는 구글 클래스룸과 제미나이였고, 선생님이 직접 만든 웹앱을 쓴 수업도 9개였습니다. 학생들은 AI를 생각의 파트너로 쓰고, 시뮬레이션으로 보이지 않던 개념을 직접 조작했습니다.">
+<p class="kick a">STEP 2 · 쓰기</p>
+<h2 class="a" style="--d:1;margin-bottom:36px">15개 교과 43개 수업, 교실로 들어간 AI</h2>
+<div class="g">
+<div class="mos a" style="--d:2"><img src="media/cl1.jpg" alt="AI 활용 수업 1"><img src="media/sc5.jpg" alt="교사 제작 웹앱"><img src="media/cl3.jpg" alt="AI 활용 수업 2"><img src="media/sc1.jpg" alt="함수 그래프 도구"><img src="media/cl6.jpg" alt="AI 활용 수업 3"><img src="media/sc6.jpg" alt="전기회로 시뮬레이션"><img src="media/cl8.jpg" alt="AI 활용 수업 4"><img src="media/sc4.jpg" alt="학습 웹앱"><img src="media/cl9.jpg" alt="전자칠판 수업"></div>
+<div class="r">
+<p class="lbl a" style="--d:2">수업에서 많이 쓴 도구 (활용 수업 수)</p>
+<div class="tl a" style="--d:2"><span>구글 클래스룸</span><div class="bar"><i style="--w:100%"></i></div><b>19</b></div>
+<div class="tl a" style="--d:3"><span>제미나이</span><div class="bar"><i style="--w:79%"></i></div><b>15</b></div>
+<div class="tl a" style="--d:4"><span>캔바</span><div class="bar"><i style="--w:47%"></i></div><b>9</b></div>
+<div class="tl a" style="--d:5"><span>직접 개발 웹앱</span><div class="bar"><i style="--w:47%;background:var(--tang)"></i></div><b style="color:var(--tang2)">9</b></div>
+<div class="tl a" style="--d:6"><span>패들렛</span><div class="bar"><i style="--w:42%"></i></div><b>8</b></div>
+<div class="tl a" style="--d:7"><span>블루킷</span><div class="bar"><i style="--w:21%"></i></div><b>4</b></div>
+<div class="ch a" style="--d:8">
+<div><h3>AI를 생각의 파트너로</h3><p>AI의 답을 근거와 비교해 스스로 판단</p></div>
+<div><h3>보이지 않던 개념을 눈으로</h3><p>PhET·지오지브라로 회로·기체·그래프 조작</p></div>
+<div><h3>수업에 꼭 맞는 도구</h3><p>교사 제작 웹앱 9종이 국어·미술·음악·특수 수업에</p></div>
+<div><h3>데이터로 다시 가르치기</h3><p>실시간 퀴즈와 문항별 오답률 활용</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 9 kbs -->
+<style>
+#kbs .g{display:grid;grid-template-columns:1.7fr 1fr;grid-template-rows:minmax(0,1fr);gap:32px;flex:1}
+#kbs .vwrap{height:100%}
+#kbs .th{display:flex;flex-direction:column;gap:20px}
+#kbs .th .box{flex:1;min-height:0}
+#kbs .src{font-size:24px;margin-top:22px}
+</style>
+<section class="s blue" id="kbs" data-sec="3" data-note="2026년 9월 KBS 개국 91주년 특집 「AI시대 교육의 진화」에 저희 학교 수업이 소개되었습니다. 교사가 AI로 만든 게임형 수업, 태블릿 탐구 학습, 자율주행과 직접주행을 비교하는 로봇 융합수업이 방송되었습니다.">
+<p class="kick a">STEP 2 · 쓰기 · 언론 보도</p>
+<h2 class="a" style="--d:1">KBS 특집에 소개된 오션중 수업</h2>
+<div class="g">
+<div class="vwrap a" style="--d:2"><video src="media/v_kbs.mp4" poster="media/car.jpg" muted loop playsinline></video></div>
+<div class="th">
+<div class="box a" style="--d:3"><img class="ph" src="media/game.jpg" alt="AI 게임형 수업"><span class="cap">교사가 AI로 만든 게임형 수업</span></div>
+<div class="box a" style="--d:4"><img class="ph" src="media/tscreen.jpg" alt="태블릿 탐구 학습"><span class="cap">태블릿을 활용한 탐구 학습</span></div>
+<div class="box a" style="--d:5"><img class="ph" src="media/route.jpg" alt="로봇 융합수업"><span class="cap">자율주행·직접주행 비교 로봇 융합수업</span></div>
+</div>
+</div>
+<p class="src a" style="--d:6">KBS 개국 91주년 특집 「AI시대 교육의 진화」 (2026. 9. 17.)</p>
+</section>
+
+<!-- growth -->
+<style>
+#growth{flex-direction:row;gap:56px}
+#growth .l{flex:1;display:flex;flex-direction:column;min-height:0}
+#growth .facts{display:flex;gap:26px;margin-bottom:26px}
+#growth .facts div{flex:1}
+#growth .facts .big{font-size:96px}
+#growth .facts p{font-size:23px}
+#growth .pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;flex:1;min-height:0}
+#growth .pics .box{border-radius:22px}
+#growth .pics .cap{font-size:20px;padding:40px 16px 14px}
+#growth .phone{width:400px;flex:none;border-radius:44px;padding:14px;background:#0F1B2D;box-shadow:0 40px 80px -30px rgba(6,30,70,.7);height:740px}
+#growth .phone .vwrap{height:100%;border-radius:32px}
+#growth .pc{font-size:22px;text-align:center;margin-top:12px;color:var(--soft)}
+</style>
+<section class="s" id="growth" data-sec="4" data-note="세 번째 단계는 만들기입니다. 전교생 약 800명이 참여하는 학생 선택형 성장수업은 학생이 직접 고른 2시간 블록수업으로, 한 사람이 세 개 기수에 참여합니다. 1학년 1학기는 학교자율시간, 나머지는 주제융합수업으로 운영합니다. AI로 무드등과 시풍경을 디자인하고, 부산 AI 마스코트와 디지털 가이드북을 만들었습니다. 오른쪽은 학년 융합수업 장면입니다.">
+<div class="l">
+<p class="kick a">STEP 3 · 만들기 · 교육과정</p>
+<h2 class="a" style="--d:1;margin-bottom:30px">학생이 고르는 ‘성장수업’</h2>
+<div class="facts">
+<div class="a" style="--d:2"><span class="big">800</span><p>전교생 참여 (명)</p></div>
+<div class="a" style="--d:3"><span class="big">2<small>시간</small></span><p>블록수업, 1인 3기수</p></div>
+<div class="a" style="--d:4"><span class="big" style="color:var(--tang)">PICK</span><p>학생이 직접 고르는 수업</p></div>
+</div>
+<div class="pics">
+<div class="box a" style="--d:3"><img class="ph" src="media/gr_mood.jpg" alt="AI로 무드등 디자인"><span class="cap">AI로 무드등 디자인</span></div>
+<div class="box a" style="--d:4"><img class="ph" src="media/gr_prod.jpg" alt="AI로 만든 시풍경 결과물"><span class="cap">나를 표현하는 시풍경</span></div>
+<div class="box a" style="--d:5"><img class="ph" src="media/gr_tab.jpg" alt="AI로 제품 홍보하기"><span class="cap">내 제품을 AI로 홍보</span></div>
+</div>
+</div>
+<div class="a" style="--d:3;align-self:center"><div class="phone"><div class="vwrap"><video src="media/v_fusion.mp4" poster="media/gr_mood.jpg" muted loop playsinline></video></div></div><p class="pc">학년 융합수업 현장</p></div>
+</section>
+
+<!-- research -->
+<style>
+#research .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:28px;flex:1}
+#research .co{display:flex;flex-direction:column;border-radius:30px;overflow:hidden;background:#fff;box-shadow:0 1px 0 var(--line),0 20px 44px -28px rgba(11,87,201,.45);min-height:0}
+#research .co img{width:100%;height:330px;flex:none;object-fit:cover}
+#research .co div{flex:1}
+#research .co div{padding:26px 30px 30px}
+#research .co h3{font-size:31px;margin-bottom:8px}
+#research .co p{font-size:22px}
+#research .top{font-size:28px;margin:-24px 0 30px;color:var(--ink)}
+#research .top b{color:var(--sea)}
+</style>
+<section class="s" id="research" data-sec="4" data-note="1인 1 과제탐구는 전체 선생님이 과제탐구 반을 하나씩 맡아 학생이 관심 주제를 깊이 탐구하는 수업입니다. 3학년 AI팩토리반 19명은 바이브코딩으로 1인 1웹앱 19종을 만들고 점심시간 체험 부스에서 후배들에게 직접 설명했습니다. 부산 스포츠 전력 분석반은 구단 자료를 SWOT으로 분석해 라인업 웹앱으로 발표했습니다. 진로연계학기에는 AI로 만든 고교학점제 게임으로 192학점 수강 설계를 체험했습니다.">
+<p class="kick a">STEP 3 · 만들기 · 1인 1 과제탐구</p>
+<h2 class="a" style="--d:1">모든 교사가 한 반씩, 학생 관심에서 출발</h2>
+<p class="top a" style="--d:2">자료는 <b>패들렛</b>에 모으고, 분석은 <b>제미나이</b>에 검토받고, 결과는 <b>웹앱·영상</b>으로</p>
+<div class="g">
+<div class="co a" style="--d:3"><img src="media/fac1.jpg" alt="AI팩토리반 체험 부스"><div><p class="lbl">3학년 19명 · 11. 17. 체험 부스</p><h3>AI팩토리반 — 웹앱 19종</h3><p>주식 시뮬레이터, 국어사전 탐험대, 역사 퀴즈… 공개 전 개인정보도 스스로 점검</p></div></div>
+<div class="co a" style="--d:4"><img src="media/sport1.jpg" alt="스포츠 전력 분석반 라인업 웹앱"><div><p class="lbl">1·2학년 20명 · 8월~</p><h3>부산 스포츠 전력 분석반</h3><p>구단 자료를 SWOT으로 분석하고 제미나이로 라인업 웹앱을 만들어 전자칠판 발표</p></div></div>
+<div class="co a" style="--d:5"><img src="media/mission.jpg" alt="고교학점제 게임 MISSION 192" style="object-fit:contain;background:#EEF4FB"><div><p class="lbl">3학년 273명 · 진로연계학기 22차시</p><h3>AI로 만든 「MISSION 192」</h3><p>고교학점제 방탈출 게임으로 고교 3년 192학점 수강 설계 체험</p></div></div>
+</div>
+</section>
+
+<!-- sprog -->
+<style>
+#sprog .grid5{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:22px;flex:1;min-height:0}
+#sprog .it{position:relative;border-radius:26px;overflow:hidden;color:#fff;min-height:0}
+#sprog .it img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#sprog .it::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,40,95,0) 30%,rgba(8,40,95,.92))}
+#sprog .it div{position:absolute;left:26px;right:26px;bottom:22px;z-index:1}
+#sprog .it .n{font-size:22px;font-weight:800;color:#A6F0E5}
+#sprog .it h3{font-size:30px;color:#fff;margin:2px 0 4px}
+#sprog .it p{font-size:20px;color:#E3ECFA;line-height:1.4}
+#sprog .it.tall{grid-row:span 2}
+</style>
+<section class="s blue" id="sprog" data-sec="4" data-note="교과 밖에서도 학생 프로그램을 다양하게 운영했습니다. 1학년 260명 전원이 미래 기술 체험 수업에서 감정 표현 로봇과 스마트팜을 AI로 설계했고, 학생 30명이 AI 저작권·윤리와 SW 진로 특강을 들었습니다. 엔트리로 로봇을 코딩하는 로봇 축구·컬링 대회에는 18팀이 참가했습니다. 방과후에는 AI 영상제작반과, 한국어 학습이 필요한 학생을 위해 선생님이 AI로 직접 만든 학습 프로그램으로 공부하는 반도 운영했습니다.">
+<p class="kick a">STEP 3 · 만들기 · 학생 프로그램</p>
+<h2 class="a" style="--d:1;color:#fff">교과 밖에서도 AI로 만들고 겨룹니다</h2>
+<div class="grid5">
+<div class="it tall a" style="--d:2"><img src="media/fut1.jpg" alt="미래 기술 체험 수업"><div><p class="n">1학년 전체 260명 · 6. 23.</p><h3>미래 기술 체험 수업</h3><p>사진을 AI에 학습시켜 감정 표현 로봇 완성, 스마트팜을 AI로 설계·코딩</p></div></div>
+<div class="it a" style="--d:3"><img src="media/robot1.jpg" alt="로봇 축구 대회"><div><p class="n">18팀 · 11. 2. · 11. 4.</p><h3>로봇 축구·컬링 정보행사</h3><p>엔트리로 햄스터봇·네오쏘코 코딩</p></div></div>
+<div class="it a" style="--d:4"><img src="media/aisw.jpg" alt="학생 AI·SW 특강"><div><p class="n">학생 30명 · 7. 13.</p><h3>학생 AI·SW 특강</h3><p>AI 저작권·윤리부터 SW 진로까지</p></div></div>
+<div class="it a" style="--d:5"><img src="media/video.jpg" alt="AI 영상제작반"><div><p class="n">13명 · 10차시 · 방과후</p><h3>AI 영상제작소반</h3><p>Google Vids·Firefly로 스토리 영상 제작</p></div></div>
+<div class="it a" style="--d:6"><img src="media/korean.jpg" alt="한국어로 여는 우리 학교반"><div><p class="n">20차시 · 1:1 개별화</p><h3>한국어로 여는 우리 학교반</h3><p>교사가 AI로 만든 한국어 학습 프로그램</p></div></div>
+</div>
+</section>
+<!-- 15 camp -->
+<style>
+#camp{padding:0}
+#camp .ban{flex:none;height:400px;position:relative;overflow:hidden}
+#camp .ban img{width:100%;height:100%;object-fit:cover;object-position:center 35%}
+#camp .ban::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,52,125,.92),rgba(11,87,201,.35) 60%,transparent)}
+#camp .ban div{position:absolute;left:130px;top:90px;z-index:1;color:#fff;width:1100px}
+#camp .ban h2{color:#fff;margin:0}
+#camp .ban .kick{color:#A6F0E5}
+#camp .lo{display:grid;grid-template-columns:1fr 1fr 1.1fr;grid-template-rows:minmax(0,1fr);gap:30px;padding:44px 130px 150px;flex:1}
+#camp .lo .card{display:flex;flex-direction:column;justify-content:center}
+#camp .ph2{display:grid;grid-template-rows:repeat(2,minmax(0,1fr));gap:20px}
+#camp .arrow{font-size:28px;font-weight:800;color:var(--tang2);margin-top:14px}
+</style>
+<section class="s" id="camp" data-sec="4" data-note="교사가 익힌 바이브코딩은 학생 창의캠프로 이어졌습니다. 예선은 을숙도 생태계 주제로 온라인 교육 후 웹앱 보고서를 냈고, 본선은 당일 주제를 받아 하루 동안 기획, 개발, 발표까지 했습니다. 코딩을 처음 해 보는 중학생도 하루 만에 실제로 동작하는 웹앱을 만들어 냈습니다.">
+<div class="ban"><img class="zi" src="media/campgroup.jpg" alt="학생 창의캠프 단체 사진"><div><p class="kick a">STEP 3 · 만들기 · 학생 창의캠프</p><h2 class="a" style="--d:1">바이브코딩으로 문제해결<br>학생 창의캠프</h2></div></div>
+<div class="lo">
+<div class="card a" style="--d:2"><p class="lbl">예선 · 7월</p><h3>온라인 교육 + 웹앱 보고서</h3><p>주제 「을숙도의 생태계와 환경보존」<br>12팀 24명 · 강서·북구 8개교</p><p class="arrow">하루 만에 웹앱 완성까지</p></div>
+<div class="card a" style="--d:3"><p class="lbl">본선 · 8. 12.</p><h3>현장 개발·발표·심사</h3><p>당일 주제 제시, 2인 1조 · 학교 제공 Gemini 계정만 사용 · 협업·창의성·문제해결·발표 심사</p></div>
+<div class="ph2"><div class="box a" style="--d:3"><img class="ph" src="media/camp2.jpg" alt="웹앱을 개발하는 학생들"></div><div class="box a" style="--d:4"><img class="ph" src="media/camp3.jpg" alt="본선 발표 현장"></div></div>
+</div>
+</section>
+
+<!-- 16 student apps -->
+<style>
+#apps .hd{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:28px}
+#apps .hd h2{margin:0}
+#apps .open{font-size:22px;font-weight:800;color:#0A3F94;background:#fff;border-radius:999px;padding:12px 24px;text-decoration:none;white-space:nowrap}
+#apps .gal{flex:1;min-height:0;border-radius:28px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
+#apps .gal iframe{width:100%;height:100%;border:0;display:block}
+</style>
+<section class="s blue" id="apps" data-sec="4" data-note="학생들이 만든 웹앱을 모은 오션중 학생 웹앱 갤러리입니다. 여름방학 바이브코딩 캠프 9팀과 AI팩토리 과제탐구반 19명의 웹앱이 들어 있습니다. 카드를 눌러 하나씩 보여 드리겠습니다. 모두 자기 학교와 생활의 문제에서 출발한 앱입니다. (갤러리를 누른 뒤에는 제목 쪽을 한 번 클릭하면 화살표 키로 다시 넘길 수 있어요.)">
+<p class="kick a">STEP 3 · 만들기 · 학생 작품</p>
+<div class="hd a" style="--d:1"><h2 style="color:#fff">학생들이 직접 만든 문제 해결 웹앱</h2><a class="open" href="gallery/index.html" target="_blank" rel="noopener">갤러리 크게 열기</a></div>
+<div class="gal a" style="--d:2"><iframe src="gallery/index.html" title="오션중 학생 웹앱 갤러리" loading="lazy"></iframe></div>
+</section>
+
+<!-- google -->
+<style>
+#google{flex-direction:row;padding:0}
+#google .pics{width:52%;display:grid;grid-template-rows:minmax(0,1.25fr) minmax(0,1fr);gap:8px;padding:8px 0 8px 8px}
+#google .pics img{width:100%;height:100%;object-fit:cover;border-radius:16px}
+#google .r{flex:1;padding:110px 120px 150px 80px;display:flex;flex-direction:column}
+#google .q{font-family:'Gowun Batang',serif;font-weight:700;font-size:40px;line-height:1.35;color:var(--sea2);margin:6px 0 30px;padding-left:28px;border-left:6px solid var(--tang)}
+#google .meta{display:grid;grid-template-columns:150px 1fr;gap:12px 20px;font-size:26px;margin-bottom:28px}
+#google .meta b{color:var(--tang2)}
+#google .meta span{color:var(--ink);font-weight:600}
+#google .kw{display:flex;gap:12px;flex-wrap:wrap;margin-top:auto}
+</style>
+<section class="s" id="google" data-sec="4" data-note="12월 11일에는 Google for Education 김남규 커머셜 리드를 모시고 전교생 진로연수를 열었습니다. 학년별로 4교시는 1학년, 5교시는 2학년, 6교시는 3학년이 참여했습니다. ‘우리는 왜 학교에 다니고, 왜 공부를 하는가’라는 질문으로 시작해 AI를 이기는 방법, 100세 시대의 진로를 이야기했고, 다양성과 포용성, 문제해결력, 자기주도성을 미래 인재의 핵심 역량으로 꼽았습니다.">
+<div class="pics"><img class="zi" src="media/gg1.jpg" alt="강당에서 진로연수를 듣는 학생들"><img src="media/gg2.jpg" alt="구글 강사의 진로 강연"></div>
+<div class="r">
+<p class="kick a">STEP 3 · 만들기 · 학생 진로연수</p>
+<h2 class="a" style="--d:1;margin-bottom:24px">구글 현장의 이야기로<br>미래 역량을 묻다</h2>
+<p class="q a" style="--d:2">“우리는 왜 학교에 다니고,<br>왜 공부를 하는가”</p>
+<div class="meta a" style="--d:3"><b>일시</b><span>2026. 12. 11.(금) · 강당 오션홀</span><b>대상</b><span>전교생 · 학년별 4·5·6교시</span><b>강사</b><span>Google for Education 김남규 커머셜 리드</span></div>
+<div class="kw a" style="--d:4"><span class="chip">다양성과 포용성</span><span class="chip">문제해결력</span><span class="chip">자기주도성</span><span class="chip">AI를 이기는 방법</span></div>
+</div>
+</section>
+
+<!-- parents -->
+<style>
+#parents .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:28px;flex:1}
+#parents .co{display:flex;flex-direction:column;border-radius:30px;overflow:hidden;background:#fff;box-shadow:0 1px 0 var(--line),0 20px 44px -28px rgba(11,87,201,.45);min-height:0}
+#parents .co img{width:100%;height:330px;flex:none;object-fit:cover}
+#parents .co div{flex:1}
+#parents .co div{padding:26px 30px 30px}
+#parents .co h3{font-size:31px;margin-bottom:8px}
+#parents .co p{font-size:22px}
+#parents .co .big{font-size:72px}
+</style>
+<section class="s" id="parents" data-sec="5" data-note="네 번째 단계는 나누기입니다. 먼저 학부모님과 나눴습니다. 6월에는 대면과 줌을 함께 열어 부산 전역 학부모 300명 규모로 AI 시대 자녀 진로교육 연수를 했고, 9월에는 본교 학부모님과 AI로 자녀 학습을 코칭하는 법을 실습했습니다. 정답을 알려 주는 AI가 아니라 아이가 스스로 오류를 찾게 돕는 질문을 만드는 연습이었습니다.">
+<p class="kick a">STEP 4 · 나누기 · 학부모</p>
+<h2 class="a" style="--d:1">가정과 학교가 함께하는 AI 교육</h2>
+<div class="g">
+<div class="co a" style="--d:2"><img src="media/parent.jpg" alt="학부모 진로교육 연수"><div><span class="big" data-n="300">300</span><p class="lbl">6. 9. · 대면 + Zoom · 부산 전역 초·중·고</p><h3>AI 혁명 시대의 자녀 진로교육</h3><p>오기영 미래연구소 소장 · QR 신청, 문자 안내</p></div></div>
+<div class="co a" style="--d:3"><img src="media/coach1.jpg" alt="AI 자녀학습코칭 연수"><div><span class="big" data-n="30">30</span><p class="lbl">9. 15. · 본교 학부모 · DS 1실</p><h3>AI로 자녀 학습 코칭하기</h3><p>‘AI로 오답 피드백 만들기’ — 정답 대신 스스로 찾게 돕는 질문 프롬프트 실습</p></div></div>
+<div class="co a" style="--d:4"><img src="media/coach2.jpg" alt="학부모 연수 실습"><div><span class="big" style="color:var(--tang)">ON</span><p class="lbl">6월~ · 온라인</p><h3>패들렛 학부모 인문학 필사</h3><p>온라인으로 이어지는 학부모 배움 공동체</p></div></div>
+</div>
+</section>
+
+<!-- 14 sharing -->
+<style>
+#share .wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:28px;flex:1}
+#share .br{background:#fff;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 0 var(--line),0 20px 40px -26px rgba(11,87,201,.45)}
+#share .br i{display:flex;gap:8px;padding:12px 16px;background:#EEF2F7}
+#share .br i::before,#share .br i::after{content:"";width:12px;height:12px;border-radius:50%;background:#13A595;box-shadow:20px 0 0 #A6F0E5}
+#share .br img{flex:1;width:100%;object-fit:cover;object-position:top;min-height:0}
+#share .br span{font-size:22px;font-weight:700;padding:12px 18px;color:var(--ink)}
+#share .br span b{color:var(--sea);margin-right:8px}
+#share .bot{display:flex;align-items:center;gap:40px;margin-top:30px}
+#share .bot .big{font-size:100px}
+#share .url{font-size:30px;font-weight:800;color:var(--ink)}
+</style>
+<section class="s" id="share" data-sec="5" data-note="연수가 끝난 뒤 선생님들이 만든 웹앱은 오션중학교 교육자료 나눔터에 모았습니다. 음악, 국어, 과학, 진로 등 13종이 공개되어 있습니다. 선생님이 GitHub 주소만 내면 학교 계정으로 배포되고, 원본을 고치면 자동 반영됩니다. 표선중 선생님들도 자유롭게 써 보셔도 됩니다.">
+<p class="kick a">STEP 4 · 나누기 · 교사 웹앱</p>
+<h2 class="a" style="--d:1;margin-bottom:36px">교사가 만든 웹앱, 나눔터에서 함께 씁니다</h2>
+<div class="wall">
+<div class="br a" style="--d:2"><i></i><img src="media/a_pan.jpg" alt="팬플루트 음파 시뮬레이터"><span><b>음악</b>팬플루트 음파 시뮬레이터</span></div>
+<div class="br a" style="--d:3"><i></i><img src="media/a_gram.jpg" alt="문법도시 404"><span><b>국어</b>문법도시 404</span></div>
+<div class="br a" style="--d:4"><i></i><img src="media/a_elem.jpg" alt="별을 따는 원소술사"><span><b>과학</b>별을 따는 원소술사</span></div>
+<div class="br a" style="--d:3"><i></i><img src="media/a_job.jpg" alt="부산의 일자리 지도"><span><b>진로</b>부산의 일자리 지도</span></div>
+<div class="br a" style="--d:4"><i></i><img src="media/a_play.jpg" alt="수업용 미니앱 5종"><span><b>범교과</b>수업용 미니앱 5종</span></div>
+<div class="br a" style="--d:5"><i></i><img src="media/a_meis.jpg" alt="마이스터고 정보 탐색"><span><b>진로</b>마이스터고 정보 탐색</span></div>
+</div>
+<div class="bot a" style="--d:6"><span class="big">13<small>종</small></span><div><p class="url">오션중학교 교육자료 나눔터 · education-sharing-portal.vercel.app</p><p>GitHub 주소만 내면 학교 계정으로 배포 · 누구나 열람·활용</p></div></div>
+</section>
+
+<!-- reach -->
+<style>
+#reach{padding:0;justify-content:center}
+#reach .bg{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,1fr);opacity:.2}
+#reach .bg img{width:100%;height:100%;object-fit:cover}
+#reach .in{position:relative;padding:0 130px}
+#reach .q{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px;margin-top:10px}
+#reach .q div{border-top:6px solid #fff;padding-top:24px}
+#reach .q div:first-child{border-color:var(--tang)}
+#reach .q .big{font-size:140px}
+#reach .q p{font-size:26px;margin-top:8px;color:#E3ECFA}
+#reach .ext{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:56px}
+#reach .ext div{background:rgba(255,255,255,.12);border-radius:22px;padding:24px 28px}
+#reach .ext h3{color:#fff;font-size:28px;margin-bottom:4px}
+#reach .ext p{font-size:22px}
+</style>
+<section class="s blue" id="reach" data-sec="5" data-note="학교 담장 밖으로도 나눴습니다. 3월부터 8월까지 우리 학교가 연 연수와 캠프에 누적 688명, 부산 전역 216개 학교가 함께했습니다. 9월에는 KBS부산 특집 방송에 저희 수업이 소개되었고, 11월에는 상하이시 교육위원회 대표단에게 직접 만든 AI 통역 웹앱으로 학교를 소개했습니다. 그리고 오늘 표선중학교 선생님들과 이렇게 나누고 있습니다.">
+<div class="bg" aria-hidden="true"><img src="media/big.jpg" alt=""><img src="media/camp1.jpg" alt=""><img src="media/parent.jpg" alt=""><img src="media/tcamp2.jpg" alt=""><img src="media/club.jpg" alt=""><img src="media/robot2.jpg" alt=""><img src="media/gws.jpg" alt=""><img src="media/anti1.jpg" alt=""></div>
+<div class="in">
+<p class="kick a">STEP 4 · 나누기 · 지역과 함께</p>
+<h2 class="a" style="--d:1;color:#fff">본교에서 강서구로, 부산 전역으로</h2>
+<div class="q">
+<div class="a" style="--d:2"><span class="big" data-n="688">688</span><p>누적 참여 인원(명, 3~8월)</p></div>
+<div class="a" style="--d:3"><span class="big" data-n="216">216</span><p>부산 전역 참여 학교</p></div>
+<div class="a" style="--d:4"><span class="big" data-n="6">6</span><p>지역 연수·동아리·캠프 사업</p></div>
+<div class="a" style="--d:5"><span class="big" data-n="8">8</span><p>학생 창의캠프 참여 학교</p></div>
+</div>
+<div class="ext">
+<div class="a" style="--d:6"><h3>KBS부산 특집 방송</h3><p>9. 17. 「AI시대 교육의 진화」에 수업 소개</p></div>
+<div class="a" style="--d:7"><h3>상하이시 교육위원회 방문</h3><p>11. 24. 직접 만든 AI 통역 웹앱으로 학교 소개</p></div>
+<div class="a" style="--d:8"><h3>제주 표선중학교와 나눔</h3><p>2027. 1. 11. 바로 오늘</p></div>
+</div>
+</div>
+</section>
+
+<!-- shanghai -->
+<style>
+#shanghai .g{display:grid;grid-template-columns:1.05fr 1fr;grid-template-rows:minmax(0,1fr);gap:36px;flex:1}
+#shanghai .pp{display:grid;grid-template-rows:repeat(2,minmax(0,1fr));gap:18px;min-height:0}
+#shanghai .r{display:flex;flex-direction:column;gap:18px;min-height:0}
+#shanghai .ai{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#shanghai .ai div{background:rgba(255,255,255,.12);border-radius:20px;padding:20px 24px}
+#shanghai .ai h3{color:#fff;font-size:27px;margin-bottom:4px}
+#shanghai .ai p{font-size:21px;line-height:1.45}
+#shanghai .pro{background:#fff;border-radius:22px;padding:22px 28px;margin-top:auto}
+#shanghai .pro p{color:var(--soft);font-size:22px}
+#shanghai .pro h3{color:var(--ink);font-size:28px;margin-bottom:4px}
+#shanghai .who{font-size:25px;color:#E3ECFA}
+#shanghai .who b{color:#fff}
+</style>
+<section class="s blue" id="shanghai" data-sec="5" data-note="11월 24일에는 부산시교육청 초청으로 상하이시 교육위원회 대표단 5분이 우리 학교를 찾았습니다. 교육과정과 AI·디지털 교육을 소개했는데, 방문 준비 자료를 모두 연구부가 AI로 직접 만들었습니다. 한·중 병기 슬라이드, 학교 소개 영상, 학생 웹앱 영상, 그리고 발표를 실시간으로 중국어 자막으로 보여 주는 AI 통역 웹앱입니다. 이 자리에서 상하이 중학교와의 온라인 교류도 제안했습니다.">
+<p class="kick a">STEP 4 · 나누기 · 국제 교류</p>
+<h2 class="a" style="--d:1;color:#fff;margin-bottom:28px">상하이시 교육위원회 대표단에게 AI로 학교를 소개하다</h2>
+<div class="g">
+<div class="pp"><div class="box a" style="--d:2"><img class="ph zi" src="media/sh1.jpg" alt="디지털 스페이스 3실 수업 참관"><span class="cap">Digital Space 3 수업 참관</span></div><div class="box a" style="--d:3"><img class="ph" src="media/sh2.jpg" alt="실시간 AI 통역 발표"><span class="cap">실시간 AI 통역으로 진행한 학교 소개</span></div></div>
+<div class="r">
+<p class="who a" style="--d:2"><b>2026. 11. 24.(화) · Digital Space 1</b> · 류위샹 부주임 겸 총감찰관 등 대표단 5명 · 부산광역시교육청 초청</p>
+<div class="ai a" style="--d:3">
+<div><h3>한·중 병기 슬라이드</h3><p>통역 없이 화면만으로 이해</p></div>
+<div><h3>학교 소개 영상</h3><p>약 3분 한·중 모션그래픽</p></div>
+<div><h3>학생 웹앱 영상</h3><p>2층 꿈나래터에서 상영</p></div>
+<div><h3>실시간 AI 통역 웹앱</h3><p>발표 옆에 중국어 자막 표시</p></div>
+</div>
+<div class="pro a" style="--d:4"><h3>상하이 중학교와 온라인 교류 제안</h3><p>화상 회의와 AI 통번역으로 두 나라의 역사·문화·기술을 함께 배우기</p></div>
+</div>
+</div>
+</section>
+
+<!-- tips -->
+<style>
+#tips{flex-direction:row;gap:70px}
+#tips .l{width:540px;display:flex;flex-direction:column}
+#tips .l .box{flex:1;margin-top:10px;min-height:0}
+#tips ol{list-style:none;margin:0;padding:0;flex:1;display:flex;flex-direction:column;justify-content:space-between}
+#tips li{display:flex;gap:32px;align-items:center;background:#fff;border-radius:26px;padding:24px 34px;box-shadow:0 1px 0 var(--line),0 16px 36px -26px rgba(11,87,201,.4)}
+#tips li b{flex:none;font-size:62px;font-weight:900;color:var(--tang);width:52px;line-height:1}
+#tips li h3{font-size:33px}
+#tips li p{font-size:23px}
+</style>
+<section class="s" id="tips" data-sec="6" data-note="오늘 가장 드리고 싶은 말씀입니다. 한 해를 돌아보니 다섯 가지가 중요했습니다. 첫째, 교사가 먼저 배우되 학년 초 실습에서 2학기 심화까지 단계를 두었습니다. 둘째, 배운 것을 바로 수업에 옮기도록 했습니다. 셋째, 공간마다 수업의 역할을 정했습니다. 넷째, 학생이 만든 것을 후배와 나누게 했습니다. 다섯째, 학교 밖으로 넓히고 모든 것을 기록해 나눔터와 성과집으로 남겼습니다.">
+<div class="l">
+<p class="kick a">운영 노하우</p>
+<h2 class="a" style="--d:1">선도학교 운영,<br>이렇게 했습니다</h2>
+<div class="box a" style="--d:2"><img class="ph zi" src="media/tcamp2.jpg" alt="교원 바이브코딩캠프 실습"></div>
+</div>
+<ol>
+<li class="a" style="--d:2"><b>1</b><div><h3>교사가 먼저, 단계별로 배웠습니다</h3><p>학년 초 실습 연수 → 바이브코딩 → 2학기 AI 에이전트 심화</p></div></li>
+<li class="a" style="--d:3"><b>2</b><div><h3>배운 것을 바로 수업에 옮겼습니다</h3><p>15개 교과 43개 수업 · 교사 제작 웹앱 9종이 수업 도구로</p></div></li>
+<li class="a" style="--d:4"><b>3</b><div><h3>공간마다 수업의 역할을 정했습니다</h3><p>DS 1·2·3실에 C-C-C 역할 · 연수와 체험 부스의 거점</p></div></li>
+<li class="a" style="--d:5"><b>4</b><div><h3>학생이 만든 것을 후배와 나눴습니다</h3><p>체험 부스·발표회 · 공개 전 개인정보를 스스로 점검</p></div></li>
+<li class="a" style="--d:6"><b>5</b><div><h3>담장 밖으로 넓히고, 모두 기록했습니다</h3><p>대면·비대면 병행 지역 연수 · 나눔터 13종 · 운영 성과집</p></div></li>
+</ol>
+</section>
+<!-- 21 start now -->
+<style>
+#start .route{position:relative;flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px;align-items:center}
+#start .route svg{position:absolute;left:0;top:50%;width:100%;height:200px;transform:translateY(-50%);overflow:visible}
+#start .route path{fill:none;stroke:rgba(255,255,255,.35);stroke-width:6;stroke-dasharray:14 14}
+#start .stp{position:relative;background:#fff;border-radius:30px;padding:36px 36px 40px;color:var(--ink)}
+#start .stp:nth-child(odd){transform:translateY(-70px)}
+#start .stp:nth-child(even){transform:translateY(70px)}
+#start.on .stp.a:nth-child(odd){transform:translateY(-70px)}
+#start.on .stp.a:nth-child(even){transform:translateY(70px)}
+#start .stp b{display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:var(--tang);color:#fff;font-size:34px;font-weight:900;margin-bottom:18px}
+#start .stp h3{font-size:34px;margin-bottom:10px}
+#start .stp p{font-size:24px;color:var(--soft)}
+#start .end{font-size:32px;color:#fff;font-weight:600}
+#start .end b{color:#A6F0E5}
+</style>
+<section class="s blue" id="start" data-sec="6" data-note="표선중학교에서 내일부터 바로 해 보실 수 있는 것을 네 가지로 정리했습니다. 실습형 교내 연수 두 번, 희망 선생님 몇 분의 작은 동아리, 선생님 한 분당 웹앱 하나 만들어 보기, 그리고 학생 프로젝트로 연결하기입니다. 제주와 표선 지역의 문제를 학생들이 웹앱으로 풀어 보면 정말 멋진 수업이 될 것 같습니다.">
+<p class="kick a">표선중학교에 드리는 제안</p>
+<h2 class="a" style="--d:1;color:#fff">내일부터 이렇게 시작해 보세요</h2>
+<div class="route">
+<svg viewBox="0 0 1660 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100 C 200 -20, 300 -20, 415 30 S 650 230, 830 170 S 1100 -20, 1245 30 S 1500 220, 1660 100"/></svg>
+<div class="stp a" style="--d:2"><b>1</b><h3>실습형 교내 연수 2회</h3><p>구글 클래스룸·제미나이로 다음 날 바로 쓰는 기능부터</p></div>
+<div class="stp a" style="--d:3"><b>2</b><h3>희망 교사 작은 동아리</h3><p>3~5명이면 충분, 서로의 수업을 보며 코칭</p></div>
+<div class="stp a" style="--d:4"><b>3</b><h3>교사 1인 1 웹앱</h3><p>내 수업에 필요한 작은 앱 하나를 바이브코딩으로</p></div>
+<div class="stp a" style="--d:5"><b>4</b><h3>학생 프로젝트로 연결</h3><p>우리 학교·지역 문제를 웹앱으로 해결하는 수업</p></div>
+</div>
+<p class="end a" style="--d:6">오션중 <b>교육자료 나눔터</b>와 성과집 자료는 언제든 자유롭게 활용하세요.</p>
+</section>
+
+<!-- 22 next -->
+<style>
+#next .wave{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;flex:1;align-items:stretch;border-radius:32px;overflow:hidden}
+#next .wave > div{padding:44px 36px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;position:relative}
+#next .wave > div:nth-child(1){background:#0A3F94}#next .wave > div:nth-child(2){background:#0B57C9}#next .wave > div:nth-child(3){background:#1C74DF}#next .wave > div:nth-child(4){background:#2E8FEA}#next .wave > div:nth-child(5){background:var(--tang)}
+#next .wave .L{font-size:200px;font-weight:900;line-height:.85;letter-spacing:-.05em;margin-bottom:auto;opacity:.95}
+#next .wave h3{font-size:40px;color:#fff}
+#next .wave p{color:rgba(255,255,255,.85);font-size:24px;margin-top:6px}
+#next .lead{font-size:30px;margin:-24px 0 32px}
+#next .src{font-size:22px;margin-top:20px}
+</style>
+<section class="s" id="next" data-sec="7" data-note="2027년에는 강서 AI 임팩트 랩을 운영할 계획입니다. 과제탐구 시간에 강서구 지역 사업과 현장 문제를 탐구하고, AI·디지털로 해결책을 구현합니다. 세상 관찰, 경험 연결, 문제 공감, 해법 구현, 비전 제시의 OCEAN 과정으로 진행하고, 12월 과제탐구의 날에 발표합니다.">
+<p class="kick a">2027 계획</p>
+<h2 class="a" style="--d:1">강서 AI 임팩트 랩, 지역과 연결하는 과제탐구</h2>
+<p class="lead a" style="--d:2">강서구 지역 사업·현장 문제를 탐구하고, AI·디지털로 해결책을 구현합니다.</p>
+<div class="wave">
+<div class="a" style="--d:2"><span class="L">O</span><h3>세상 관찰</h3><p>Observe</p></div>
+<div class="a" style="--d:3"><span class="L">C</span><h3>경험 연결</h3><p>Connect</p></div>
+<div class="a" style="--d:4"><span class="L">E</span><h3>문제 공감</h3><p>Empathize</p></div>
+<div class="a" style="--d:5"><span class="L">A</span><h3>해법 구현</h3><p>AI Build</p></div>
+<div class="a" style="--d:6"><span class="L">N</span><h3>비전 제시</h3><p>Navigate</p></div>
+</div>
+<p class="src a" style="--d:7">2027. 3.~12. · 과제탐구 30개 반 내외 · 12월 「과제탐구의 날」 발표</p>
+</section>
+
+<!-- 23 thanks -->
+<style>
+#thanks{padding:0;background:#0A3F94}
+#thanks img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%}
+#thanks .veil{position:absolute;inset:0;background:linear-gradient(100deg,rgba(9,52,125,.95) 10%,rgba(11,87,201,.7) 50%,rgba(11,87,201,.15))}
+#thanks .in{position:absolute;left:130px;top:250px;color:#fff;width:1300px}
+#thanks h1{font-size:150px;font-weight:900;letter-spacing:-.05em;line-height:1;margin:20px 0 30px}
+#thanks .sub{font-size:40px;color:#E5EEFC}
+#thanks .who{display:flex;gap:18px;margin-top:70px;flex-wrap:wrap}
+#thanks .who span{font-size:26px;font-weight:800;padding:14px 28px;border-radius:999px;background:#fff;color:var(--sea2)}
+#thanks .who span:first-child{background:var(--tang);color:#fff}
+</style>
+<section class="s" id="thanks" data-sec="7" data-note="들어 주셔서 감사합니다. 궁금하신 점이 있으시면 편하게 질문해 주세요. 제주와 부산이 함께 성장하는 AI 교육을 응원하겠습니다.">
+<img class="zi" src="media/campgroup.jpg" alt="오션중 학생들">
+<div class="veil"></div>
+<div class="in">
+<p class="kick a" style="color:#A6F0E5">질의응답</p>
+<h1 class="a" style="--d:1">감사합니다</h1>
+<p class="sub a" style="--d:2">제주와 부산, 함께 성장하는 AI 교육을 응원합니다</p>
+<div class="who a" style="--d:3"><span>부산 오션중학교 교육연구부장 홍지연</span><span>교육자료 나눔터 education-sharing-portal.vercel.app</span></div>
+</div>
+<div class="duo" style="right:170px;bottom:150px"><div class="hearts"><i>♥</i><i>♥</i><i>♥</i></div><svg class="tg" viewBox="0 0 120 124" aria-hidden="true"><g class="tg-b"><ellipse cx="60" cy="118" rx="30" ry="5" fill="rgba(0,0,0,.12)"/><g class="tg-leaf"><path d="M60 26 C 60 18, 62 14, 66 12" stroke="#7A5233" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M64 16 C 74 4, 94 6, 98 14 C 88 22, 72 24, 64 16 Z" fill="#3DBB6B"/><path d="M66 16 C 76 13, 86 12, 95 14" stroke="#2C9A54" stroke-width="2" fill="none"/></g><circle cx="60" cy="68" r="46" fill="#FFA43A"/><path d="M60 22 A46 46 0 0 1 106 68 A46 46 0 0 1 60 114 C 92 100, 100 56, 60 22 Z" fill="#F28A22"/><ellipse cx="40" cy="46" rx="11" ry="7" fill="#FFF" opacity=".55" transform="rotate(-30 40 46)"/><circle cx="34" cy="60" r="1.6" fill="#E8862A"/><circle cx="82" cy="52" r="1.6" fill="#E8862A"/><circle cx="76" cy="96" r="1.6" fill="#E8862A"/><g class="eyes"><ellipse cx="46" cy="70" rx="5" ry="6.5" fill="#3A2A1E"/><ellipse cx="74" cy="70" rx="5" ry="6.5" fill="#3A2A1E"/><circle cx="47.5" cy="67.5" r="1.8" fill="#fff"/><circle cx="75.5" cy="67.5" r="1.8" fill="#fff"/></g><ellipse cx="35" cy="83" rx="7" ry="4.5" fill="#FF6F6F" opacity=".45"/><ellipse cx="85" cy="83" rx="7" ry="4.5" fill="#FF6F6F" opacity=".45"/><path d="M52 83 Q60 92 68 83" stroke="#3A2A1E" stroke-width="3.5" fill="none" stroke-linecap="round"/></g></svg><svg class="wv" viewBox="0 0 150 124" aria-hidden="true"><defs><linearGradient id="wvg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5BA8FF"/><stop offset="1" stop-color="#0B57C9"/></linearGradient></defs><g class="wv-b"><ellipse cx="72" cy="118" rx="48" ry="5" fill="rgba(0,0,0,.12)"/><path d="M14 114 C 10 70, 34 26, 82 20 C 116 16, 140 36, 134 60 C 130 76, 110 78, 106 64 C 103 54, 112 48, 118 54 C 120 44, 108 38, 98 42 C 86 48, 88 72, 104 86 C 114 96, 128 104, 140 114 Z" fill="url(#wvg)"/><path d="M38 40 C 54 26, 76 22, 96 24" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/><circle cx="122" cy="40" r="4" fill="#fff" opacity=".85"/><circle cx="132" cy="30" r="2.6" fill="#fff" opacity=".8"/><g class="eyes"><ellipse cx="50" cy="72" rx="5" ry="6.5" fill="#0A2A5E"/><ellipse cx="76" cy="72" rx="5" ry="6.5" fill="#0A2A5E"/><circle cx="51.5" cy="69.5" r="1.8" fill="#fff"/><circle cx="77.5" cy="69.5" r="1.8" fill="#fff"/></g><ellipse cx="39" cy="85" rx="7" ry="4.5" fill="#FF8FB1" opacity=".5"/><ellipse cx="88" cy="85" rx="7" ry="4.5" fill="#FF8FB1" opacity=".5"/><path d="M56 85 Q63 93 70 85" stroke="#0A2A5E" stroke-width="3.5" fill="none" stroke-linecap="round"/></g></svg></div>
+</section>
+
+<!-- section wipe + route nav -->
+<style>
+#wipe{position:absolute;inset:0;pointer-events:none;z-index:20;transform:translateX(105%)}
+#wipe path{fill:var(--sea)}
+#wipe .t{fill:var(--tang)}
+#wipe.go{animation:wipe 1s cubic-bezier(.7,0,.3,1) forwards}
+@keyframes wipe{0%{transform:translateX(105%)}45%,55%{transform:translateX(-5%)}100%{transform:translateX(-115%)}}
+#nav{position:absolute;left:130px;right:130px;bottom:46px;height:60px;z-index:10;transition:opacity .4s}
+#nav svg{position:absolute;left:0;top:0;width:100%;height:60px;overflow:visible}
+#nav .base{fill:none;stroke:rgba(11,87,201,.22);stroke-width:4;stroke-dasharray:10 10}
+#nav .done{fill:none;stroke:var(--sea);stroke-width:5;stroke-linecap:round;transition:stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1)}
+#nav .end{position:absolute;font-size:20px;font-weight:800;color:var(--sea2);white-space:nowrap}
+#nav .stop{position:absolute;top:22px;width:22px;height:22px;margin-left:-11px;border-radius:50%;border:4px solid var(--sea);background:var(--paper);cursor:pointer;padding:0}
+#nav .stop.past{background:var(--sea)}
+#nav .stop span{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);font:700 18px 'Pretendard Variable',sans-serif;color:var(--sea2);white-space:nowrap;opacity:0;transition:opacity .2s}
+#nav:hover .stop span{opacity:1}
+#nav #boat{position:absolute;left:0;top:8px;width:56px;height:44px;margin-left:-28px;transition:left .8s cubic-bezier(.2,.8,.2,1),top .8s}
+#nav.dark .base{stroke:rgba(255,255,255,.3)}#nav.dark .done{stroke:#fff}#nav.dark .end{color:#fff}#nav.dark .stop{border-color:#fff;background:transparent}#nav.dark .stop.past{background:#fff}#nav.dark .stop span{color:#fff}
+#pg{position:absolute;right:130px;bottom:14px;font-size:20px;font-weight:800;color:var(--soft);z-index:10}
+#pg.dark{color:rgba(255,255,255,.8)}
+</style>
+<svg id="wipe" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true"><path class="t" d="M120 0 C 40 270, 200 540, 80 810 S 160 1080, 120 1080 L 2000 1080 L 2000 0 Z"/><path d="M220 0 C 140 270, 300 540, 180 810 S 260 1080, 220 1080 L 2000 1080 L 2000 0 Z"/></svg>
+<div id="nav">
+<svg viewBox="0 0 1660 60" preserveAspectRatio="none" aria-hidden="true"><path class="base" id="rp" d="M0 33 C 140 10, 280 56, 415 33 S 690 10, 830 33 S 1105 56, 1245 33 S 1520 10, 1660 33"/><path class="done" id="rd" d="M0 33 C 140 10, 280 56, 415 33 S 690 10, 830 33 S 1105 56, 1245 33 S 1520 10, 1660 33"/></svg>
+<span class="end" style="left:0;top:-30px">부산 오션중</span><span class="end" style="right:0;top:-30px">제주 표선중</span>
+<svg id="boat" viewBox="0 0 56 44" aria-hidden="true"><path d="M26 4 L26 28 L8 28 Z" fill="#13A595"/><path d="M30 10 L30 28 L44 28 Z" fill="#A6F0E5"/><path d="M4 31 L52 31 L44 41 L12 41 Z" fill="#0B57C9"/></svg>
+</div>
+<div id="pg"></div>
+</div>
+
+<!-- tools: overview + notes -->
+<style>
+#tools{position:fixed;right:14px;top:14px;display:flex;gap:8px;z-index:50;opacity:.25;transition:opacity .3s}
+#tools:hover,#tools:focus-within{opacity:1}
+#tools button{height:44px;padding:0 16px;border:0;border-radius:12px;background:rgba(255,255,255,.92);font:700 15px 'Pretendard Variable',sans-serif;color:#0F1B2D;cursor:pointer}
+#ov{position:fixed;inset:0;background:rgba(7,20,43,.96);z-index:60;display:none;overflow:auto;padding:70px 40px 40px}
+#ov.show{display:block}
+#ov .gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px;max-width:1500px;margin:0 auto}
+#ov button{border:0;border-radius:14px;background:#fff;padding:0;overflow:hidden;cursor:pointer;text-align:left;font:600 15px 'Pretendard Variable',sans-serif;color:#0F1B2D}
+#ov button.cur{outline:4px solid #13A595}
+#ov button div{aspect-ratio:16/9;background:#0B57C9 center/cover}
+#ov button span{display:block;padding:10px 14px}
+#ov h2{color:#fff;font-size:24px;text-align:center;margin:0 0 30px;font-weight:800;letter-spacing:0}
+#nt{position:fixed;left:0;right:0;bottom:0;background:rgba(7,20,43,.95);color:#EAF1FB;font-size:19px;line-height:1.65;padding:22px 32px 26px;z-index:55;display:none;max-height:38vh;overflow:auto}
+#nt.show{display:block}
+#nt b{color:#A6F0E5;margin-right:12px}
+#hint{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:rgba(255,255,255,.95);color:#0F1B2D;border-radius:999px;padding:12px 24px;font:600 15px 'Pretendard Variable',sans-serif;z-index:70;transition:opacity .6s}
+</style>
+<div id="tools"><button type="button" id="bOv">전체 보기 (G)</button><button type="button" id="bNt">발표 메모 (N)</button><button type="button" id="bFs">전체 화면 (F)</button></div>
+<div id="ov"><h2>슬라이드를 눌러 바로 이동</h2><div class="gr" id="ovg"></div></div>
+<div id="nt"></div>
+<div id="hint">← → 키나 화면 클릭으로 넘겨요 · G 전체 보기 · N 발표 메모 · F 전체 화면</div>
+
+<script>
+{
+const st=document.getElementById('stage'),S=[...document.querySelectorAll('.s')],N=S.length;
+const secs=['인사','학교·개요','배우기','쓰기','만들기','나누기','노하우·제안','마무리'];
+const nav=document.getElementById('nav'),rp=document.getElementById('rp'),rd=document.getElementById('rd'),boat=document.getElementById('boat'),pg=document.getElementById('pg'),wipe=document.getElementById('wipe');
+const L=rp.getTotalLength();rd.style.strokeDasharray=L;rd.style.strokeDashoffset=L;
+let cur=-1;
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=`scale(${s}) translate(-50%,-50%)`;st.style.transform=`translate(-50%,-50%) scale(${s})`;st.style.transformOrigin='center center'}
+addEventListener('resize',fit);fit();
+// route stops
+const first=secs.map((_,i)=>S.findIndex(s=>+s.dataset.sec===i));
+first.forEach((idx,i)=>{const b=document.createElement('button');b.className='stop';b.type='button';b.style.left=(idx/(N-1)*100)+'%';b.setAttribute('aria-label',secs[i]+'으로 이동');b.innerHTML='<span>'+secs[i]+'</span>';b.onclick=e=>{e.stopPropagation();go(idx)};nav.appendChild(b)});
+const stops=[...nav.querySelectorAll('.stop')];
+function count(el){const n=+el.dataset.n,t0=performance.now(),dur=1400;const f=t=>{const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=Math.round(n*e).toLocaleString('ko-KR');if(p<1)requestAnimationFrame(f)};el.textContent='0';requestAnimationFrame(f)}
+function go(i){i=Math.max(0,Math.min(N-1,i));if(i===cur)return;const prev=cur;
+ const secChange=prev>=0&&S[prev].dataset.sec!==S[i].dataset.sec;
+ const show=()=>{S.forEach((s,k)=>{const on=k===i;s.classList.toggle('on',on);s.querySelectorAll('video').forEach(v=>{if(on){v.currentTime=0;v.play().catch(()=>{})}else{v.pause();v.muted=true;const b=v.parentNode.querySelector('.snd');if(b)b.textContent='소리 켜기'}})});
+  S[i].querySelectorAll('[data-n]').forEach(count)};
+ if(secChange&&!matchMedia('(prefers-reduced-motion:reduce)').matches){wipe.classList.remove('go');void wipe.offsetWidth;wipe.classList.add('go');setTimeout(show,430)}else show();
+ cur=i;const p=i/(N-1);rd.style.strokeDashoffset=L*(1-p);const pt=rp.getPointAtLength(L*p);boat.style.left=(pt.x/1660*100)+'%';boat.style.top=(pt.y-34)+'px';
+ const dark=S[i].classList.contains('blue')||i===0||S[i].id==='thanks';nav.classList.toggle('dark',dark);pg.classList.toggle('dark',dark);
+ nav.style.opacity=(i===0)?0:1;pg.textContent=(i+1)+' / '+N;
+ stops.forEach((b,k)=>b.classList.toggle('past',first[k]<=i));
+ const nt=document.getElementById('nt');nt.innerHTML='';const bb=document.createElement('b');bb.textContent=(i+1)+'. 발표 메모';nt.append(bb,document.createTextNode(S[i].dataset.note||''));
+ if(location.hash!=='#slide-'+(i+1))history.replaceState(null,'','#slide-'+(i+1));
+ document.querySelectorAll('#ovg button').forEach((b,k)=>b.classList.toggle('cur',k===i));
+}
+// sound buttons
+document.querySelectorAll('.snd').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const v=b.parentNode.querySelector('video');v.muted=!v.muted;if(!v.muted)v.play().catch(()=>{});b.textContent=v.muted?'소리 켜기':'소리 끄기'}));
+// overview
+const ovg=document.getElementById('ovg'),ov=document.getElementById('ov');
+S.forEach((s,k)=>{const b=document.createElement('button');b.type='button';const img=s.querySelector('img:not([aria-hidden]),video');const src=img?(img.poster||img.src):'';const d=document.createElement('div');if(src)d.style.backgroundImage=`linear-gradient(rgba(11,87,201,.25),rgba(11,87,201,.25)),url("${src}")`;const sp=document.createElement('span');const h=s.querySelector('h1,h2,q');sp.textContent=(k+1)+'. '+(h?h.textContent:'');b.append(d,sp);b.onclick=()=>{ov.classList.remove('show');go(k)};ovg.appendChild(b)});
+const tOv=()=>{ov.classList.toggle('show');document.querySelectorAll('#ovg button').forEach((b,k)=>b.classList.toggle('cur',k===cur))};
+const tNt=()=>document.getElementById('nt').classList.toggle('show');
+const tFs=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+document.getElementById('bOv').onclick=e=>{e.stopPropagation();tOv()};
+document.getElementById('bNt').onclick=e=>{e.stopPropagation();tNt()};
+document.getElementById('bFs').onclick=e=>{e.stopPropagation();tFs()};
+addEventListener('keydown',e=>{const k=e.key;
+ if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(k)){e.preventDefault();go(cur+1)}
+ else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)){e.preventDefault();go(cur-1)}
+ else if(k==='Home')go(0);else if(k==='End')go(N-1);
+ else if(k==='g'||k==='G'||k==='ㅎ')tOv();else if(k==='n'||k==='N'||k==='ㅜ')tNt();else if(k==='f'||k==='F'||k==='ㄹ')tFs();
+ else if(k==='Escape')ov.classList.remove('show')});
+document.querySelectorAll('#apps iframe').forEach(f=>f.addEventListener('load',()=>{try{f.contentWindow.addEventListener('keydown',e=>{if(e.key==='PageDown'){e.preventDefault();go(cur+1)}else if(e.key==='PageUp'){e.preventDefault();go(cur-1)}})}catch(_){}}));
+st.addEventListener('click',e=>{if(e.target.closest('button,a'))return;const r=st.getBoundingClientRect();go(e.clientX<r.left+r.width*.3?cur-1:cur+1)});
+let tx=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)go(cur+(dx<0?1:-1));tx=null});
+const h=+(location.hash.match(/^#slide-(\d+)$/)||[])[1];go(h?h-1:0);
+addEventListener('hashchange',()=>{const m=+(location.hash.match(/^#slide-(\d+)$/)||[])[1];if(m)go(m-1)});
+setTimeout(()=>{document.getElementById('hint').style.opacity=0},5000);
+}
+</script>
+</body>
+</html>
